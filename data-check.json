@@ -1,0 +1,7 @@
+{
+  "audit_utc": "2026-12-24",
+  "scope": "Catalog and integrity check only. No return estimates.",
+  "start_utc": "2026-01-01T00:00:00Z",
+  "end_utc_exclusive": "2026-04-01T00:00:00Z",
+  "archive_base": "https://data.binance.vision/data/",
+  "path_patterns": {
