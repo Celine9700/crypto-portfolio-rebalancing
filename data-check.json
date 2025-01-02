@@ -5,3 +5,13 @@
   "end_utc_exclusive": "2026-04-01T00:00:00Z",
   "archive_base": "https://data.binance.vision/data/",
   "path_patterns": {
+    "spot": "spot/monthly/klines/{s}/1h/{s}-1h-{m}.zip",
+    "perp": "futures/um/monthly/klines/{s}/1h/{s}-1h-{m}.zip",
+    "mark": "futures/um/monthly/markPriceKlines/{s}/1h/{s}-1h-{m}.zip",
+    "funding": "futures/um/monthly/fundingRate/{s}/{s}-fundingRate-{m}.zip"
+  },
+  "symbol_placeholder": "{s}",
+  "month_placeholder": "{m}",
+  "months": [
+    "2026-01",
+    "2026-02",
