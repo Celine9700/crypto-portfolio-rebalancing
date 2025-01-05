@@ -35,3 +35,14 @@
         "close",
         "volume",
         "close_time",
+        "quote_volume",
+        "count",
+        "taker_buy_volume",
+        "taker_buy_quote_volume",
+        "ignore"
+      ]
+    },
+    "perp_and_mark": {
+      "header": true,
+      "time_unit": "ms",
+      "columns": [
