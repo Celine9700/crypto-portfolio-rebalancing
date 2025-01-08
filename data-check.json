@@ -54,3 +54,14 @@
         "volume",
         "close_time",
         "quote_volume",
+        "count",
+        "taker_buy_volume",
+        "taker_buy_quote_volume",
+        "ignore"
+      ]
+    },
+    "funding": {
+      "header": true,
+      "time_unit": "ms",
+      "columns": [
+        "calc_time",
