@@ -46,3 +46,11 @@
       "header": true,
       "time_unit": "ms",
       "columns": [
+        "open_time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "close_time",
+        "quote_volume",
