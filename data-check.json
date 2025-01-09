@@ -65,3 +65,15 @@
       "time_unit": "ms",
       "columns": [
         "calc_time",
+        "funding_interval_hours",
+        "last_funding_rate"
+      ]
+    }
+  },
+  "settlements_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol={s}&startTime=1767225600000&endTime=1775001599999&limit=1000",
+  "current_contract_info_url": "https://fapi.binance.com/fapi/v1/exchangeInfo",
+  "assets": {
+    "BTCUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "BTC",
