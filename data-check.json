@@ -131,3 +131,15 @@
         ],
         "2026-03": [
           "44f383f9423f96cdc29e03b4ba8062296763dd740ab1d93f04b62c88bac30aa6",
+          "41199df2dd62c333ea306d28de331bfffbbfed03609d100c63b2de1d173f7414",
+          "f5f15aedeece7ff54412e83def94c9788fbb184ad9b707af0f89bc9a50df918f",
+          "5c069d5e9597a44fd0e213395082e59ff223fb99c9eab3a2a5a2a5622ba7867c"
+        ]
+      }
+    },
+    "ETHUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "ETH",
+        "USDT",
+        "USDT",
