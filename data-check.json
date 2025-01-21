@@ -1,0 +1,600 @@
+{
+  "audit_utc": "2026-12-24",
+  "scope": "Catalog and integrity check only. No return estimates.",
+  "start_utc": "2026-01-01T00:00:00Z",
+  "end_utc_exclusive": "2026-04-01T00:00:00Z",
+  "archive_base": "https://data.binance.vision/data/",
+  "path_patterns": {
+    "spot": "spot/monthly/klines/{s}/1h/{s}-1h-{m}.zip",
+    "perp": "futures/um/monthly/klines/{s}/1h/{s}-1h-{m}.zip",
+    "mark": "futures/um/monthly/markPriceKlines/{s}/1h/{s}-1h-{m}.zip",
+    "funding": "futures/um/monthly/fundingRate/{s}/{s}-fundingRate-{m}.zip"
+  },
+  "symbol_placeholder": "{s}",
+  "month_placeholder": "{m}",
+  "months": [
+    "2026-01",
+    "2026-02",
+    "2026-03"
+  ],
+  "archive_order": [
+    "spot",
+    "perp",
+    "mark",
+    "funding"
+  ],
+  "fields": {
+    "spot": {
+      "header": false,
+      "time_unit": "us",
+      "columns_inferred": [
+        "open_time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "close_time",
+        "quote_volume",
+        "count",
+        "taker_buy_volume",
+        "taker_buy_quote_volume",
+        "ignore"
+      ]
+    },
+    "perp_and_mark": {
+      "header": true,
+      "time_unit": "ms",
+      "columns": [
+        "open_time",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "close_time",
+        "quote_volume",
+        "count",
+        "taker_buy_volume",
+        "taker_buy_quote_volume",
+        "ignore"
+      ]
+    },
+    "funding": {
+      "header": true,
+      "time_unit": "ms",
+      "columns": [
+        "calc_time",
+        "funding_interval_hours",
+        "last_funding_rate"
+      ]
+    }
+  },
+  "settlements_url": "https://fapi.binance.com/fapi/v1/fundingRate?symbol={s}&startTime=1767225600000&endTime=1775001599999&limit=1000",
+  "current_contract_info_url": "https://fapi.binance.com/fapi/v1/exchangeInfo",
+  "assets": {
+    "BTCUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "BTC",
+        "USDT",
+        "USDT",
+        1567965300000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 235,
+      "sha256_by_month": {
+        "2026-01": [
+          "a40e86beb4f1e6d4b19ca022c87b8b2f0e4e40874d349a5a75b27baa9634c858",
+          "6c15ac5fd895f26bf8e12b99df6ab9aff637dc94b37128e92c75c19887d0e3b3",
+          "996a9448726db911eac8db4fcddd6412c3c81ad1dad1f8b1dee7e7f5e1e1eb58",
+          "fcdc796484f395830d418588a34a26baed8849dbef0ff2b56173247e493ff51f"
+        ],
+        "2026-02": [
+          "0be4e5c92892495c5da5b371fe8755f2d508b28a58414b4171284480806ed6c4",
+          "886fca9764139a1d71d97ca28e0a2cb30fe7d6f44df9be2539452c02e3c4e775",
+          "a8a6bad5c733f23da93166abec33a19a226b90c47078828d89b414e18bd2092e",
+          "80df1dd669dc1e3afc360c9da8b9a949a127fce088eedbf5bf708bd37b0a1f58"
+        ],
+        "2026-03": [
+          "44f383f9423f96cdc29e03b4ba8062296763dd740ab1d93f04b62c88bac30aa6",
+          "41199df2dd62c333ea306d28de331bfffbbfed03609d100c63b2de1d173f7414",
+          "f5f15aedeece7ff54412e83def94c9788fbb184ad9b707af0f89bc9a50df918f",
+          "5c069d5e9597a44fd0e213395082e59ff223fb99c9eab3a2a5a2a5622ba7867c"
+        ]
+      }
+    },
+    "ETHUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "ETH",
+        "USDT",
+        "USDT",
+        1574840700000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 235,
+      "sha256_by_month": {
+        "2026-01": [
+          "eb060da7fb1adc65c7999f7d1f4f3b004edf2335311bb32d05a86f9577c21106",
+          "d710e68cf0dc90759814647dff64be482b4ddd05bf332adb73126885cb2979d7",
+          "115ca21a41c9ab03d82143bbe7a74c0293859466d05f26efa7eb023a58f15671",
+          "830cf7797ea6ecdc554ac2d9047a141df1a6a544f4ea58e7028227930462b139"
+        ],
+        "2026-02": [
+          "8c8c6e664688497711832add90349b8617caf7e8892f085e97fe4290989fe78b",
+          "97a6c569361290917a525d54d5f964af1642dc2d281e162834b4685157016540",
+          "65ca765f089e3a1a23f4cbb3a0fc604cd8aef113587ed4983b0f4e50b480f987",
+          "e445f00c81a7fa8361d99b3660f24b4f58e5d952fe301d70bbc72c319bc01a77"
+        ],
+        "2026-03": [
+          "0bf4dc37f2b201a8891f63dd76164742ed7d4fa24c24065a2e7709f34488ff74",
+          "9ec5e28db1e0cf093d5c756b85329b43db730d6f95d6ed142a9717044b1423c2",
+          "88cdda38aa47458e37af93b7c3117cb38ba2b4eaa1e14bd36a05573894b28531",
+          "9f5625846c503a1e94fcdecd2deb37dc8852e341add353fa48c2b9a0cc70df6a"
+        ]
+      }
+    },
+    "SOLUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "SOL",
+        "USDT",
+        "USDT",
+        1600066800000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 224,
+      "sha256_by_month": {
+        "2026-01": [
+          "949d8838cf48d6bd348762534e6307601574f82d58126dc26f0d91740622c27c",
+          "cc16e807c075689a73f096b7603c34f1eb289bb2d782ca8f6147e4c42632ed0e",
+          "68553e21b642257b2100883336a0d97e6e5bcad62de6952c81a8370ad1b9887c",
+          "c53be79aae38a1f35e94880f106df4eceab57bfa74a0b5fc5852fdfabf57ab8e"
+        ],
+        "2026-02": [
+          "5e219b1a7d7384327e40b27b8accb7f1ae797f3c6ee628441de3035bc1fa3964",
+          "fa733e5400163477fa7eb544a9a7e04b5c679656720ccb7f92787fcf33b739a3",
+          "a86de544cb755b604ea6d7db5103cf88f67f5b162159db015d43b912f5e3a6aa",
+          "84cb9bcf44ba1364b37db876e7c852aa1b831371556b610e2387115addec9d5f"
+        ],
+        "2026-03": [
+          "5bfab930f6e73e8a486ad1281de8df114d2c6a71cc08f7a449e6c6697af369b6",
+          "5e9440665d3e4209c320e2dab897b5c3cec578800e669e1c8fd3503f157e49f1",
+          "d3b435a19e3c37bdf09297cf3dcf584b8282e508492025c2bd045a4e478dc31d",
+          "75cfaea075d97779a577c3744ea63e3d83704f281806fb5f76f2d3e0f089fd2c"
+        ]
+      }
+    },
+    "XRPUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "XRP",
+        "USDT",
+        "USDT",
+        1578298800000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 229,
+      "sha256_by_month": {
+        "2026-01": [
+          "31af99c0ea11a3b6d7e062e7755ba3240ea1369d2fc1c0b30fcfe0ca7d68b1b8",
+          "304aeb41cbe641e8e4d39d9c6b839dc372e07efdd49e5b14d9b62a5128f1deb8",
+          "a6b5cc0d4a8ecc74c7c743b1795265a5d48159011e4d3f91a1916b5c288f50b2",
+          "618977f8e0c4d048292fae038094ea9624c96debfbb1d2bd6463ffcdce2fcd2a"
+        ],
+        "2026-02": [
+          "7fd13cd45c932ae481142213d4035df0ccce048a6dfb2e306c146746540ee2fd",
+          "bd95d4f6cb4988b981b3e6ae88d6a8ab4123364faf44d6e5ddd93956618d5564",
+          "023c91c5c27ef780dc9eee28acf54333aeb9e70604b100d5941c2c6c00ea8b09",
+          "8d8be995b48b2085a8384d9e417bfeef2d213b35478baa88cbe5001d0497535d"
+        ],
+        "2026-03": [
+          "fb697b2abd451ed92c624c457b021fdd38f589e84428ab25dca337d41617aa72",
+          "916f1669dd934c78b9d94c655d9fe20e95ab355e11650f2aced3561efde05f1b",
+          "076e514bd8799f4b78d63465f94eff5abb79f4c5c7104fb1e35dad9571b38f84",
+          "e3399c2e5fd5c18a2716b26530bcedc7fb9ce8adb2641c0882c8ba6e0a336567"
+        ]
+      }
+    },
+    "DOGEUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "DOGE",
+        "USDT",
+        "USDT",
+        1594371600000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 256,
+      "sha256_by_month": {
+        "2026-01": [
+          "85a12aeff573262ae189ac7fff4e54f5513fefbfa67622d0b9e0f8b63f11fe86",
+          "cbc685e1bc177a494010c94b040bebcc9eaba60b7650f38fec08cbdfcaa57e2c",
+          "b61f3d8ccf500a5f8ecb7d2f056e5bc4a3470ccbabc3dc1652d905c627b29fb9",
+          "73c2760e0bf4a5dd8af31d1f03ba1e6d213aa1ed42da17a8c537f28c7f033f44"
+        ],
+        "2026-02": [
+          "e2bae3f3bda30259f64489e91c5b27af7fb5fd3e7c933a5c8424fbbc725f195e",
+          "eaf60970a1ec65c6249ea96ab981a2c408c80905a3bf86069b526a0ac3785e93",
+          "479f879f5e4d4f44c7c748d20741791c9147152dc7c810da50d524e9bac6b568",
+          "5a82031b9e3009265751cf02853ded1e1649bd3c2c3c764d5e50e64edc944a6e"
+        ],
+        "2026-03": [
+          "11dfbfb5950e2677444bc930f7fe54ffa455602c3faa75267fc267be38f52c6f",
+          "a860e9dd8d6f336f8b00ced16765c7204481eb62a8ae07b38cbfc6979b922a41",
+          "019635e1cc036dae8eb95acaf5c7c467558b8e6406403bfe8de1cf208df20843",
+          "f4b2222b88d3cf518939c38a20fdd224629c3844a8d2f710c8c14e4fe9409d85"
+        ]
+      }
+    },
+    "ADAUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "ADA",
+        "USDT",
+        "USDT",
+        1580457600000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 235,
+      "sha256_by_month": {
+        "2026-01": [
+          "1605475980a7465e0410c88b96931e8649adcd2f47b7cc331f4dd8caddd6ddd7",
+          "0980489110cafbe0340bed14dfe08d6ec6b5afd31ce1123c17b7fd655cc672f0",
+          "a4bbf3e4d18baad58dea047cff7320c6c1eafa520ac81291492cd28a3526088b",
+          "261376bf6f7d275b4dce115e8d2802e4a18a05504b8fb6717db4d3834aad7d3e"
+        ],
+        "2026-02": [
+          "5dc5d7da0cf27142d09f92a239aac41f80c205f3a88302fde678cb86e5454958",
+          "2cbecbc4e3291b363895e93618cac3d4328f737ee34af2b1dbb446b3447522ce",
+          "d23e2d51061d0230df9766128b232804a0a36fa83cadfd417a36c0584cf0a384",
+          "b9934577dcac9d5a9d3a63a66261738d7f9c128bd986b4fd90393e15c131e182"
+        ],
+        "2026-03": [
+          "751f2375dbd1bcd5fd486f123671dc60a27b973e6b7bcb9679d19064169b2150",
+          "ff5904ca0403f13d03dd46f2e84992f328f05d1c19b6d35702882981b123fc87",
+          "43b229e3de6a826e8650b87e9401224b76db81b28c0182001835fd37bc122378",
+          "5a9a9b2e3b41521ab2cc28ece3ece06d8611f0f033cabaa1ac1f7e678ce23c0e"
+        ]
+      }
+    },
+    "LTCUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "LTC",
+        "USDT",
+        "USDT",
+        1578557100000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 256,
+      "sha256_by_month": {
+        "2026-01": [
+          "e163f350baa16c769c8caf87e05d5c357bf62bbd107d12ef4ccefcd35ccfe964",
+          "6c929df2f0359c6a74c997d88ade52ae26c789d57fd9eef26bd0b900248510f0",
+          "99021fda319bed5c5116affae91feb3e0e224a782f2a682c3edb78dba1ed001d",
+          "838f7df6e943284f32d15d8831fd1d752e61e93aefe9d05ca942d690dbe2808c"
+        ],
+        "2026-02": [
+          "fe2ea05349107052f3128b802c14a4a8ac1543b5c168a49d779700fc17a37ec9",
+          "d2f744205b70af4dc956612c042a25cfed2db2eab0954d9abed6ef3a0efcd850",
+          "51f185ba4268f55f7fddbbeebec1ac62a6576baff92871ef99090210c53c90b2",
+          "2519014547b6375a5e6ddccec4b1754a33bfa59a2d3427b19a394b7f7a4b82fe"
+        ],
+        "2026-03": [
+          "1704f5cb1dc93b145d96eec6fab3e60daab431f5da5779e54cf1bb6de696e1fe",
+          "c610c2cf56a72af8b51198fef72b689ad252476602de204237928b4f25ea768e",
+          "40e346d4274695f836afa7bfc8dc2986ff6ee1d9573dc07668af2b77f47f7f37",
+          "974389f7a8ad54876da69b018199314aced19f467b2801064ad4c3e664ccd1ee"
+        ]
+      }
+    },
+    "BCHUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "BCH",
+        "USDT",
+        "USDT",
+        1576745700000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
+          744,
+          672,
+          744
+        ],
+        "mark": [
+          744,
+          672,
+          744
+        ],
+        "funding": [
+          93,
+          84,
+          93
+        ]
+      },
+      "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 236,
+      "sha256_by_month": {
+        "2026-01": [
+          "754d9f182a6d7011479400df906c1aa61f1ad1a269109b72bbdadbe634ca9345",
+          "d1b8dab2976218025cf2e50dc5bc5784aaf4a6e3257c00748d72c3c4c0c48e24",
+          "14b0630143318b19c876f71ff3e6caa1f2949fbfbc652a2d3c424c777cea0d3e",
+          "4caf80570a6731de2658832400d88cbc95a37f95f069cf785167ced0665d5b3b"
+        ],
+        "2026-02": [
+          "1f82a0f463f5d62e71b0fb764d26c03d16497b381ae7de435dbae8d2ad615a81",
+          "d84a29906afd9b5a868fe0d3c67581a8ac9952b7078235a8a0f13e91137a9413",
+          "fc9822c368e99d1c11a26a15f1c7f5b226146160e8832849f76b9d76e72a9734",
+          "52b2d25667daf76137549e9ff869819529920e8bccc7f30695a38caaedcb0743"
+        ],
+        "2026-03": [
+          "9c4013ad182cf0b9c87e039dda53c9f94d3d02afe2124c8e412f44b38c90faf7",
+          "875deecc83cfe3651a49002d0d71ff159ee80d313a35e194ab1b4b8b4509dea6",
+          "f466034ae32f0585c0ca15afeca026440c6eb7544882dcde8f55906879f57fad",
+          "4e46c779871ad9d9c2fc426045c711ab3b193d75d62be1434ff1dae58881d9d1"
+        ]
+      }
+    }
+  },
+  "archive_bytes": 2175186,
+  "archives": 96,
+  "verified_publisher_sha256": 96,
+  "checksum_rule": "Append .CHECKSUM to ZIP URL. The rows of sha256_by_month follow archive_order.",
+  "metadata_order": [
+    "contractType",
+    "baseAsset",
+    "quoteAsset",
+    "marginAsset",
+    "onboardDate_ms"
+  ]
+}
