@@ -197,3 +197,16 @@
           "0bf4dc37f2b201a8891f63dd76164742ed7d4fa24c24065a2e7709f34488ff74",
           "9ec5e28db1e0cf093d5c756b85329b43db730d6f95d6ed142a9717044b1423c2",
           "88cdda38aa47458e37af93b7c3117cb38ba2b4eaa1e14bd36a05573894b28531",
+          "9f5625846c503a1e94fcdecd2deb37dc8852e341add353fa48c2b9a0cc70df6a"
+        ]
+      }
+    },
+    "SOLUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "SOL",
+        "USDT",
+        "USDT",
+        1600066800000
+      ],
+      "rows_by_month": {
