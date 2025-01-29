@@ -266,3 +266,12 @@
       }
     },
     "XRPUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "XRP",
+        "USDT",
+        "USDT",
+        1578298800000
+      ],
+      "rows_by_month": {
+        "spot": [
