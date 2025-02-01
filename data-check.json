@@ -309,3 +309,13 @@
       "positive_settlement_mark_count": 270,
       "settlement_mark_matches_hour_open": 229,
       "sha256_by_month": {
+        "2026-01": [
+          "31af99c0ea11a3b6d7e062e7755ba3240ea1369d2fc1c0b30fcfe0ca7d68b1b8",
+          "304aeb41cbe641e8e4d39d9c6b839dc372e07efdd49e5b14d9b62a5128f1deb8",
+          "a6b5cc0d4a8ecc74c7c743b1795265a5d48159011e4d3f91a1916b5c288f50b2",
+          "618977f8e0c4d048292fae038094ea9624c96debfbb1d2bd6463ffcdce2fcd2a"
+        ],
+        "2026-02": [
+          "7fd13cd45c932ae481142213d4035df0ccce048a6dfb2e306c146746540ee2fd",
+          "bd95d4f6cb4988b981b3e6ae88d6a8ab4123364faf44d6e5ddd93956618d5564",
+          "023c91c5c27ef780dc9eee28acf54333aeb9e70604b100d5941c2c6c00ea8b09",
