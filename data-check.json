@@ -331,3 +331,13 @@
     },
     "DOGEUSDT": {
       "metadata": [
+        "PERPETUAL",
+        "DOGE",
+        "USDT",
+        "USDT",
+        1594371600000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
