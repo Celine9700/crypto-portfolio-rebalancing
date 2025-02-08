@@ -384,3 +384,16 @@
           "eaf60970a1ec65c6249ea96ab981a2c408c80905a3bf86069b526a0ac3785e93",
           "479f879f5e4d4f44c7c748d20741791c9147152dc7c810da50d524e9bac6b568",
           "5a82031b9e3009265751cf02853ded1e1649bd3c2c3c764d5e50e64edc944a6e"
+        ],
+        "2026-03": [
+          "11dfbfb5950e2677444bc930f7fe54ffa455602c3faa75267fc267be38f52c6f",
+          "a860e9dd8d6f336f8b00ced16765c7204481eb62a8ae07b38cbfc6979b922a41",
+          "019635e1cc036dae8eb95acaf5c7c467558b8e6406403bfe8de1cf208df20843",
+          "f4b2222b88d3cf518939c38a20fdd224629c3844a8d2f710c8c14e4fe9409d85"
+        ]
+      }
+    },
+    "ADAUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "ADA",
