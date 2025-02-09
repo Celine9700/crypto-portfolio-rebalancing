@@ -397,3 +397,14 @@
       "metadata": [
         "PERPETUAL",
         "ADA",
+        "USDT",
+        "USDT",
+        1580457600000
+      ],
+      "rows_by_month": {
+        "spot": [
+          744,
+          672,
+          744
+        ],
+        "perp": [
