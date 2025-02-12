@@ -432,3 +432,11 @@
         1774972800000
       ],
       "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 235,
+      "sha256_by_month": {
+        "2026-01": [
+          "1605475980a7465e0410c88b96931e8649adcd2f47b7cc331f4dd8caddd6ddd7",
+          "0980489110cafbe0340bed14dfe08d6ec6b5afd31ce1123c17b7fd655cc672f0",
