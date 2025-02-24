@@ -497,3 +497,12 @@
       ],
       "max_funding_offset_from_nearest_hour_ms": 14,
       "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 256,
+      "sha256_by_month": {
+        "2026-01": [
+          "e163f350baa16c769c8caf87e05d5c357bf62bbd107d12ef4ccefcd35ccfe964",
+          "6c929df2f0359c6a74c997d88ade52ae26c789d57fd9eef26bd0b900248510f0",
+          "99021fda319bed5c5116affae91feb3e0e224a782f2a682c3edb78dba1ed001d",
+          "838f7df6e943284f32d15d8831fd1d752e61e93aefe9d05ca942d690dbe2808c"
