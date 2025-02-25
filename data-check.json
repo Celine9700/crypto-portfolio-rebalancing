@@ -517,3 +517,16 @@
           "1704f5cb1dc93b145d96eec6fab3e60daab431f5da5779e54cf1bb6de696e1fe",
           "c610c2cf56a72af8b51198fef72b689ad252476602de204237928b4f25ea768e",
           "40e346d4274695f836afa7bfc8dc2986ff6ee1d9573dc07668af2b77f47f7f37",
+          "974389f7a8ad54876da69b018199314aced19f467b2801064ad4c3e664ccd1ee"
+        ]
+      }
+    },
+    "BCHUSDT": {
+      "metadata": [
+        "PERPETUAL",
+        "BCH",
+        "USDT",
+        "USDT",
+        1576745700000
+      ],
+      "rows_by_month": {
