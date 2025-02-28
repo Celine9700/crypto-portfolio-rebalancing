@@ -552,3 +552,14 @@
         ]
       },
       "funding_interval_hours": [
+        8
+      ],
+      "funding_count": 270,
+      "first_last_funding_ms": [
+        1767225600008,
+        1774972800000
+      ],
+      "max_funding_offset_from_nearest_hour_ms": 14,
+      "regular_8h_grid_after_rounding_for_audit": true,
+      "funding_time_and_rate_equal_rest": true,
+      "positive_settlement_mark_count": 270,
