@@ -563,3 +563,13 @@
       "regular_8h_grid_after_rounding_for_audit": true,
       "funding_time_and_rate_equal_rest": true,
       "positive_settlement_mark_count": 270,
+      "settlement_mark_matches_hour_open": 236,
+      "sha256_by_month": {
+        "2026-01": [
+          "754d9f182a6d7011479400df906c1aa61f1ad1a269109b72bbdadbe634ca9345",
+          "d1b8dab2976218025cf2e50dc5bc5784aaf4a6e3257c00748d72c3c4c0c48e24",
+          "14b0630143318b19c876f71ff3e6caa1f2949fbfbc652a2d3c424c777cea0d3e",
+          "4caf80570a6731de2658832400d88cbc95a37f95f069cf785167ced0665d5b3b"
+        ],
+        "2026-02": [
+          "1f82a0f463f5d62e71b0fb764d26c03d16497b381ae7de435dbae8d2ad615a81",
