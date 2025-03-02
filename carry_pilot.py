@@ -1,0 +1,56 @@
+"""Descriptive Q1 2026 carry comparison. Python 3.11+, stdlib, public GETs only."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from decimal import Decimal as D
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
+from typing import NamedTuple
+from urllib.request import urlopen
+from zipfile import ZipFile
+import csv
+import json
+import time
+
+HERE = Path(__file__).resolve().parent
+CAT = json.loads((HERE / "data-check.json").read_text(encoding="utf-8"))
+HOUR, DAY = 3_600_000, 86_400_000
+FIRST, STOP = [int(datetime.fromisoformat(CAT[k]).timestamp()) * 1000
+               for k in ("start_utc", "end_utc_exclusive")]
+BP = D(10000)
+FEE_BP = D(1)
+
+
+def require(valid, msg):
+    if not valid:
+        raise ValueError(msg)
+
+
+def download(url):
+    require(url.startswith(("https://data.binance.vision/data/",
+                            "https://fapi.binance.com/fapi/v1/fundingRate?")), url)
+    for attempt in range(3):
+        try:
+            with urlopen(url, timeout=25) as response:
+                data = response.read(256000)
+                require(0 < len(data) < 256000, f"Unexpected response size {url}")
+                return data
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(1 + attempt)
+
+
+def archive_rows(symbol, stream):
+    index = CAT["archive_order"].index(stream)
+    for month in CAT["months"]:
+        url = CAT["archive_base"] + CAT["path_patterns"][stream].format(s=symbol, m=month)
+        raw = download(url)
+        digest = CAT["assets"][symbol]["sha256_by_month"][month][index]
+        require(sha256(raw).hexdigest() == digest, "Recheck revised archive " + url)
+        with ZipFile(BytesIO(raw)) as z:
+            rows = csv.reader(z.read(z.namelist()[0]).decode("utf-8-sig").splitlines())
+            if stream != "spot":
+                schema = "funding" if stream == "funding" else "perp_and_mark"
+                require(next(rows) == CAT["fields"][schema]["columns"], "Unexpected header")
+            yield from rows
