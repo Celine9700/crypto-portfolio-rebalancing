@@ -587,3 +587,14 @@
     }
   },
   "archive_bytes": 2175186,
+  "archives": 96,
+  "verified_publisher_sha256": 96,
+  "checksum_rule": "Append .CHECKSUM to ZIP URL. The rows of sha256_by_month follow archive_order.",
+  "metadata_order": [
+    "contractType",
+    "baseAsset",
+    "quoteAsset",
+    "marginAsset",
+    "onboardDate_ms"
+  ]
+}
