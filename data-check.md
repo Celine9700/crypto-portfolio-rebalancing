@@ -6,3 +6,4 @@
 
 | Check | Observed across 1 January to 31 March 2026 UTC |
 |---|---|
+| Archives | 8 assets × 3 months × 4 streams. All 96 ZIP files matched their published SHA-256 checksums. Total compressed size was 2,175,186 bytes. |
