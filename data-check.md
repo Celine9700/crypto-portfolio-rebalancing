@@ -7,3 +7,4 @@
 | Check | Observed across 1 January to 31 March 2026 UTC |
 |---|---|
 | Archives | 8 assets × 3 months × 4 streams. All 96 ZIP files matched their published SHA-256 checksums. Total compressed size was 2,175,186 bytes. |
+| Hourly prices | Each asset had 744, 672 and 744 rows by month in **each** of the three price series. All 51,840 rows passed exact timestamp ordering, interval and positive OHLC consistency tests. No missing or duplicate hours appeared. |
