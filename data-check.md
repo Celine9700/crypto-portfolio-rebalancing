@@ -9,3 +9,4 @@
 | Archives | 8 assets × 3 months × 4 streams. All 96 ZIP files matched their published SHA-256 checksums. Total compressed size was 2,175,186 bytes. |
 | Hourly prices | Each asset had 744, 672 and 744 rows by month in **each** of the three price series. All 51,840 rows passed exact timestamp ordering, interval and positive OHLC consistency tests. No missing or duplicate hours appeared. |
 | Funding | Each asset had 93, 84 and 93 events. All 2,160 records matched the exchange's historical REST feed on timestamp and decimal rate. The observed interval was eight hours. Event times differed from the clock boundary by up to 14 milliseconds. |
+| Funding valuation | All 2,160 REST records had positive settlement marks. **254 differed from the corresponding hourly mark open.** Use the event-specific mark for cash flows. |
