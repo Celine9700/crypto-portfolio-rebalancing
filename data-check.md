@@ -12,3 +12,5 @@
 | Funding valuation | All 2,160 REST records had positive settlement marks. **254 differed from the corresponding hourly mark open.** Use the event-specific mark for cash flows. |
 
 The two formats come from the same venue. Agreement is a consistency check. It cannot establish that the historical values were available at a particular instant or that an order could have filled.
+
+## Reproduce the checks
