@@ -14,3 +14,5 @@
 The two formats come from the same venue. Agreement is a consistency check. It cannot establish that the historical values were available at a particular instant or that an order could have filled.
 
 ## Reproduce the checks
+
+1. For each symbol and month, substitute `{s}` and `{m}` in each catalog path and prepend `archive_base`. For example, the January BTC files cover [spot trades aggregated hourly](https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-01.zip), [perpetual bars](https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/1h/BTCUSDT-1h-2026-01.zip), [marks](https://data.binance.vision/data/futures/um/monthly/markPriceKlines/BTCUSDT/1h/BTCUSDT-1h-2026-01.zip) and [funding](https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-2026-01.zip). Append `.CHECKSUM` to each URL and compare the first token with SHA-256 of the ZIP and the stored digest. Save revisions separately. [Binance's archive guide](https://github.com/binance/binance-public-data/) explains file publication and revisions.
