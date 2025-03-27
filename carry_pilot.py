@@ -1,1 +1,2 @@
 """Descriptive Q1 2026 carry comparison. Python 3.11+, stdlib, public GETs only."""
+from concurrent.futures import ThreadPoolExecutor
