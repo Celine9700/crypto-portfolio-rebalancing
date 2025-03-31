@@ -3,3 +3,4 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from decimal import Decimal as D
 from hashlib import sha256
+from io import BytesIO
