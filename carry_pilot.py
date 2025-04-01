@@ -5,3 +5,4 @@ from decimal import Decimal as D
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+from typing import NamedTuple
