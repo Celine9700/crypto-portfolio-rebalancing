@@ -7,3 +7,4 @@ from io import BytesIO
 from pathlib import Path
 from typing import NamedTuple
 from urllib.request import urlopen
+from zipfile import ZipFile
