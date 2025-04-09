@@ -11,3 +11,5 @@ from zipfile import ZipFile
 import csv
 import json
 import time
+
+HERE = Path(__file__).resolve().parent
