@@ -13,3 +13,4 @@ import json
 import time
 
 HERE = Path(__file__).resolve().parent
+CAT = json.loads((HERE / "data-check.json").read_text(encoding="utf-8"))
