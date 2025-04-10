@@ -54,3 +54,21 @@ def archive_rows(symbol, stream):
                 schema = "funding" if stream == "funding" else "perp_and_mark"
                 require(next(rows) == CAT["fields"][schema]["columns"], "Unexpected header")
             yield from rows
+
+
+def load(symbol):
+    books = []
+    for stream, scale in [("spot", 1000), ("perp", 1)]:
+        prices = [(int(row[0]), D(row[1])) for row in archive_rows(symbol, stream)]
+        require([t for t, p in prices] == list(range(FIRST*scale, STOP*scale, HOUR*scale)),
+                f"Missing or duplicate {symbol} {stream} bars")
+        require(all(p.is_finite() and p > 0 for t, p in prices), "Invalid opening price")
+        books.append({t // scale: p for t, p in prices})
+    settled = [(int(t), D(r)) for t, interval, r in archive_rows(symbol, "funding")]
+    data = json.loads(download(CAT["settlements_url"].format(s=symbol)))
+    events = [(int(r["fundingTime"]), D(r["fundingRate"]), D(r["markPrice"])) for r in data]
+    require(all(r["symbol"] == symbol for r in data), "Wrong instrument")
+    require([(t, r) for t, r, m in events] == settled, "REST and archived funding differ")
+    require(all(r.is_finite() and m.is_finite() and m > 0 for t, r, m in events),
+            "Invalid funding rate or settlement mark")
+    return symbol, (*books, events)
