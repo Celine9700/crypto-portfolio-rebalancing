@@ -16,3 +16,4 @@ HERE = Path(__file__).resolve().parent
 CAT = json.loads((HERE / "data-check.json").read_text(encoding="utf-8"))
 HOUR, DAY = 3_600_000, 86_400_000
 FIRST, STOP = [int(datetime.fromisoformat(CAT[k]).timestamp()) * 1000
+               for k in ("start_utc", "end_utc_exclusive")]
