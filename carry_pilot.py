@@ -19,3 +19,6 @@ FIRST, STOP = [int(datetime.fromisoformat(CAT[k]).timestamp()) * 1000
                for k in ("start_utc", "end_utc_exclusive")]
 BP = D(10000)
 FEE_BP = D(1)
+
+
+def require(valid, msg):
