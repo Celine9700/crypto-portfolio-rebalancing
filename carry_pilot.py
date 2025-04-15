@@ -23,3 +23,4 @@ FEE_BP = D(1)
 
 def require(valid, msg):
     if not valid:
+        raise ValueError(msg)
