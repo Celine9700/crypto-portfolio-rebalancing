@@ -29,3 +29,4 @@ def require(valid, msg):
 def download(url):
     require(url.startswith(("https://data.binance.vision/data/",
                             "https://fapi.binance.com/fapi/v1/fundingRate?")), url)
+    for attempt in range(3):
