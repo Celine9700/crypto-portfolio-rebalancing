@@ -32,3 +32,4 @@ def download(url):
     for attempt in range(3):
         try:
             with urlopen(url, timeout=25) as response:
+                data = response.read(256000)
