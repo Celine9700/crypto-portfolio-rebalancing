@@ -34,3 +34,4 @@ def download(url):
             with urlopen(url, timeout=25) as response:
                 data = response.read(256000)
                 require(0 < len(data) < 256000, f"Unexpected response size {url}")
+                return data
