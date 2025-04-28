@@ -36,3 +36,4 @@ def download(url):
                 require(0 < len(data) < 256000, f"Unexpected response size {url}")
                 return data
         except OSError:
+            if attempt == 2:
