@@ -37,3 +37,4 @@ def download(url):
                 return data
         except OSError:
             if attempt == 2:
+                raise
