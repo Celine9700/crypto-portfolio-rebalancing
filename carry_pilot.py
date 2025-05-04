@@ -38,3 +38,4 @@ def download(url):
         except OSError:
             if attempt == 2:
                 raise
+            time.sleep(1 + attempt)
