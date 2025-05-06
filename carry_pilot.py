@@ -39,3 +39,6 @@ def download(url):
             if attempt == 2:
                 raise
             time.sleep(1 + attempt)
+
+
+def archive_rows(symbol, stream):
