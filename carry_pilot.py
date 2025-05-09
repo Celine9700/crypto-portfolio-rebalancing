@@ -43,3 +43,4 @@ def download(url):
 
 def archive_rows(symbol, stream):
     index = CAT["archive_order"].index(stream)
+    for month in CAT["months"]:
