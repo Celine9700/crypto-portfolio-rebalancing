@@ -46,3 +46,4 @@ def archive_rows(symbol, stream):
     for month in CAT["months"]:
         url = CAT["archive_base"] + CAT["path_patterns"][stream].format(s=symbol, m=month)
         raw = download(url)
+        digest = CAT["assets"][symbol]["sha256_by_month"][month][index]
