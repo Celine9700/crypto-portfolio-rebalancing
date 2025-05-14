@@ -48,3 +48,4 @@ def archive_rows(symbol, stream):
         raw = download(url)
         digest = CAT["assets"][symbol]["sha256_by_month"][month][index]
         require(sha256(raw).hexdigest() == digest, "Recheck revised archive " + url)
+        with ZipFile(BytesIO(raw)) as z:
