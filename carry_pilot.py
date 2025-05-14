@@ -47,3 +47,4 @@ def archive_rows(symbol, stream):
         url = CAT["archive_base"] + CAT["path_patterns"][stream].format(s=symbol, m=month)
         raw = download(url)
         digest = CAT["assets"][symbol]["sha256_by_month"][month][index]
+        require(sha256(raw).hexdigest() == digest, "Recheck revised archive " + url)
