@@ -50,3 +50,4 @@ def archive_rows(symbol, stream):
         require(sha256(raw).hexdigest() == digest, "Recheck revised archive " + url)
         with ZipFile(BytesIO(raw)) as z:
             rows = csv.reader(z.read(z.namelist()[0]).decode("utf-8-sig").splitlines())
+            if stream != "spot":
