@@ -52,3 +52,4 @@ def archive_rows(symbol, stream):
             rows = csv.reader(z.read(z.namelist()[0]).decode("utf-8-sig").splitlines())
             if stream != "spot":
                 schema = "funding" if stream == "funding" else "perp_and_mark"
+                require(next(rows) == CAT["fields"][schema]["columns"], "Unexpected header")
