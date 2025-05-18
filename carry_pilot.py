@@ -53,3 +53,4 @@ def archive_rows(symbol, stream):
             if stream != "spot":
                 schema = "funding" if stream == "funding" else "perp_and_mark"
                 require(next(rows) == CAT["fields"][schema]["columns"], "Unexpected header")
+            yield from rows
