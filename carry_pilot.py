@@ -57,3 +57,4 @@ def archive_rows(symbol, stream):
 
 
 def load(symbol):
+    books = []
