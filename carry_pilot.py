@@ -58,3 +58,4 @@ def archive_rows(symbol, stream):
 
 def load(symbol):
     books = []
+    for stream, scale in [("spot", 1000), ("perp", 1)]:
