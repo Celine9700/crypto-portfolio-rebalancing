@@ -59,3 +59,4 @@ def archive_rows(symbol, stream):
 def load(symbol):
     books = []
     for stream, scale in [("spot", 1000), ("perp", 1)]:
+        prices = [(int(row[0]), D(row[1])) for row in archive_rows(symbol, stream)]
