@@ -72,3 +72,34 @@ def load(symbol):
     require(all(r.is_finite() and m.is_finite() and m > 0 for t, r, m in events),
             "Invalid funding rate or settlement mark")
     return symbol, (*books, events)
+
+
+class Pnl(NamedTuple):
+    funding: D     # bp of initial spot value
+    basis: D       # bp from the change in the spot minus perpetual spread
+    turnover: D    # actual four leg notionals divided by initial spot notional
+
+    @property
+    def gross(self):
+        return self.funding + self.basis
+
+    @property
+    def net(self):
+        return self.gross - FEE_BP * self.turnover
+
+
+def leg(s0, s1, f0, f1, held):
+    # One unit of base asset on each leg. Divide by its initial spot cost.
+    funding = sum(r * mark for t, r, mark in held)
+    basis = (s1 - s0) + (f0 - f1)
+    return Pnl(BP * funding / s0, BP * basis / s0, (s0 + s1 + f0 + f1) / s0)
+
+
+def average(pnls):
+    return Pnl(*(sum(col) / len(pnls) for col in zip(*pnls)))
+
+
+def summary(p):
+    return dict(funding_bp=p.funding, basis_bp=p.basis, gross_bp=p.gross,
+                cost_bp=p.turnover * FEE_BP, net_bp=p.net,
+                turnover_multiple=p.turnover, break_even_bp_per_fill=p.gross / p.turnover)
