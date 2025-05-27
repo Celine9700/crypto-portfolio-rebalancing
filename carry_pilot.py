@@ -62,3 +62,4 @@ def load(symbol):
         prices = [(int(row[0]), D(row[1])) for row in archive_rows(symbol, stream)]
         require([t for t, p in prices] == list(range(FIRST*scale, STOP*scale, HOUR*scale)),
                 f"Missing or duplicate {symbol} {stream} bars")
+        require(all(p.is_finite() and p > 0 for t, p in prices), "Invalid opening price")
