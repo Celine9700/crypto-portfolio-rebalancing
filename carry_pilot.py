@@ -63,3 +63,4 @@ def load(symbol):
         require([t for t, p in prices] == list(range(FIRST*scale, STOP*scale, HOUR*scale)),
                 f"Missing or duplicate {symbol} {stream} bars")
         require(all(p.is_finite() and p > 0 for t, p in prices), "Invalid opening price")
+        books.append({t // scale: p for t, p in prices})
