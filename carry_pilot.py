@@ -66,3 +66,4 @@ def load(symbol):
         books.append({t // scale: p for t, p in prices})
     settled = [(int(t), D(r)) for t, interval, r in archive_rows(symbol, "funding")]
     data = json.loads(download(CAT["settlements_url"].format(s=symbol)))
+    events = [(int(r["fundingTime"]), D(r["fundingRate"]), D(r["markPrice"])) for r in data]
