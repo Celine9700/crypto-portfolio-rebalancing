@@ -65,3 +65,4 @@ def load(symbol):
         require(all(p.is_finite() and p > 0 for t, p in prices), "Invalid opening price")
         books.append({t // scale: p for t, p in prices})
     settled = [(int(t), D(r)) for t, interval, r in archive_rows(symbol, "funding")]
+    data = json.loads(download(CAT["settlements_url"].format(s=symbol)))
