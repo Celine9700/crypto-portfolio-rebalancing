@@ -69,3 +69,4 @@ def load(symbol):
     events = [(int(r["fundingTime"]), D(r["fundingRate"]), D(r["markPrice"])) for r in data]
     require(all(r["symbol"] == symbol for r in data), "Wrong instrument")
     require([(t, r) for t, r, m in events] == settled, "REST and archived funding differ")
+    require(all(r.is_finite() and m.is_finite() and m > 0 for t, r, m in events),
