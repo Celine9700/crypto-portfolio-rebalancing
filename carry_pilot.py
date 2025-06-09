@@ -75,3 +75,4 @@ def load(symbol):
 
 
 class Pnl(NamedTuple):
+    funding: D     # bp of initial spot value
