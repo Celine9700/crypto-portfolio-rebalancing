@@ -78,3 +78,5 @@ class Pnl(NamedTuple):
     funding: D     # bp of initial spot value
     basis: D       # bp from the change in the spot minus perpetual spread
     turnover: D    # actual four leg notionals divided by initial spot notional
+
+    @property
