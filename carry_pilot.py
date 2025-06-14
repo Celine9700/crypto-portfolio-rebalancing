@@ -80,3 +80,4 @@ class Pnl(NamedTuple):
     turnover: D    # actual four leg notionals divided by initial spot notional
 
     @property
+    def gross(self):
