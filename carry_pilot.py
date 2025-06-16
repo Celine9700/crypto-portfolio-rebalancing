@@ -82,3 +82,5 @@ class Pnl(NamedTuple):
     @property
     def gross(self):
         return self.funding + self.basis
+
+    @property
