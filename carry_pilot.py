@@ -84,3 +84,4 @@ class Pnl(NamedTuple):
         return self.funding + self.basis
 
     @property
+    def net(self):
