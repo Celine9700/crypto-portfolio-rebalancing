@@ -85,3 +85,4 @@ class Pnl(NamedTuple):
 
     @property
     def net(self):
+        return self.gross - FEE_BP * self.turnover
