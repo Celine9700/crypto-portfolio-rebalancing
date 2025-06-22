@@ -90,3 +90,4 @@ class Pnl(NamedTuple):
 
 def leg(s0, s1, f0, f1, held):
     # One unit of base asset on each leg. Divide by its initial spot cost.
+    funding = sum(r * mark for t, r, mark in held)
