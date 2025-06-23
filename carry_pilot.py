@@ -92,3 +92,4 @@ def leg(s0, s1, f0, f1, held):
     # One unit of base asset on each leg. Divide by its initial spot cost.
     funding = sum(r * mark for t, r, mark in held)
     basis = (s1 - s0) + (f0 - f1)
+    return Pnl(BP * funding / s0, BP * basis / s0, (s0 + s1 + f0 + f1) / s0)
