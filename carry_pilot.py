@@ -93,3 +93,6 @@ def leg(s0, s1, f0, f1, held):
     funding = sum(r * mark for t, r, mark in held)
     basis = (s1 - s0) + (f0 - f1)
     return Pnl(BP * funding / s0, BP * basis / s0, (s0 + s1 + f0 + f1) / s0)
+
+
+def average(pnls):
