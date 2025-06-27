@@ -100,3 +100,4 @@ def average(pnls):
 
 
 def summary(p):
+    return dict(funding_bp=p.funding, basis_bp=p.basis, gross_bp=p.gross,
