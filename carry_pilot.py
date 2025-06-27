@@ -97,3 +97,6 @@ def leg(s0, s1, f0, f1, held):
 
 def average(pnls):
     return Pnl(*(sum(col) / len(pnls) for col in zip(*pnls)))
+
+
+def summary(p):
