@@ -103,3 +103,6 @@ def summary(p):
     return dict(funding_bp=p.funding, basis_bp=p.basis, gross_bp=p.gross,
                 cost_bp=p.turnover * FEE_BP, net_bp=p.net,
                 turnover_multiple=p.turnover, break_even_bp_per_fill=p.gross / p.turnover)
+
+
+def evaluate(universe):
