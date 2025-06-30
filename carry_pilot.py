@@ -106,3 +106,4 @@ def summary(p):
 
 
 def evaluate(universe):
+    top, equal, daily = [], [], []
