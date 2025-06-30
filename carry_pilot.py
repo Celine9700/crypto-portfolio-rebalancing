@@ -103,3 +103,58 @@ def summary(p):
     return dict(funding_bp=p.funding, basis_bp=p.basis, gross_bp=p.gross,
                 cost_bp=p.turnover * FEE_BP, net_bp=p.net,
                 turnover_multiple=p.turnover, break_even_bp_per_fill=p.gross / p.turnover)
+
+
+def evaluate(universe):
+    top, equal, daily = [], [], []
+    # Jan 1 lacks prior funding history. Mar 31 lacks its next-day exit.
+    for day in range(FIRST + DAY, STOP - DAY, DAY):
+        decision = day + HOUR + 300_000
+        start = day + 2 * HOUR
+        end = start + DAY
+        scores, outcomes = {}, {}
+        for sym, (spot, perp, events) in universe.items():
+            past = [(t, r) for t, r, mark in events if decision - DAY <= t < decision]
+            require(len(past) == 3 and past[-1][0] <= decision - 300_000,
+                    f"Unexpected settlement schedule at {decision} for {sym}")
+            scores[sym] = sum(r for t, r in past)
+        chosen = sorted(scores, key=lambda s: (-scores[s], s))[:2]
+        for sym, (spot, perp, events) in universe.items():
+            held = [(t, r, m) for t, r, m in events if start < t < end]
+            require(len(held) == 3 and all(min(t-start, end-t) > 15000 for t,r,m in held),
+                    f"Check funding eligibility at {start} for {sym}")
+            outcomes[sym] = leg(spot[start], spot[end], perp[start], perp[end], held)
+        top.append(average([outcomes[s] for s in chosen]))
+        equal.append(average(list(outcomes.values())))
+        daily.append([datetime.fromtimestamp(day/1000, UTC).date().isoformat(),
+                      *chosen, top[-1].net, equal[-1].net])
+    a, b = average(top), average(equal)
+    paired = sum(x.net - y.net for x, y in zip(top, equal, strict=True)) / len(top)
+    require(abs(a.net - b.net - paired) < D("1e-18"), "Pairing mismatch")
+    return dict(quarter="2026-Q1", days=len(daily), symbols=sorted(universe),
+                measure="Arithmetic daily means in bp of initial spot notional, no compounding",
+                cost_assumption_bp_per_fill=FEE_BP, top_two=summary(a), equal_eight=summary(b),
+                paired_mean_net_top_minus_equal_bp=paired,
+                daily_columns=["decision_utc_date", "rank_1", "rank_2", "top_net_bp", "equal_net_bp"],
+                daily=daily)
+
+
+if __name__ == "__main__":
+    # A positive 1 bp event at par pays a short. Convergence adds 10 bp.
+    p = leg(D(100), D(100), D("100.1"), D(100), [(0, D(".0001"), D(100))])
+    require(p.funding == 1 and p.basis == 10 and p.net == D("6.999"), "Cash flow error")
+    require(len(CAT["assets"]) == 8, "This pilot expects eight assets")
+    with ThreadPoolExecutor(6) as pool:
+        u = dict(pool.map(load, sorted(CAT["assets"])))
+    result = evaluate(u)
+    # The archive does not include the REST funding marks. Pin their exact values too.
+    marks = [(s, t, str(m)) for s, (_, _, events) in u.items() for t, r, m in events]
+    result["funding_marks_sha256"] = sha256(json.dumps(marks).encode()).hexdigest()
+    report = json.dumps(result, indent=2, default=lambda d: float(round(d, 9)))
+    path = HERE / "carry-results.json"
+    if path.is_file():
+        prev = json.loads(path.read_text(encoding="utf-8"))
+        require(prev["funding_marks_sha256"] == result["funding_marks_sha256"],
+                "Settlement marks have changed. Inspect the source revision before rewriting.")
+    path.write_text(report + "\n", encoding="utf-8")
+    print(report.split('  "daily_columns"')[0].rstrip(",\n") + "\n}")
