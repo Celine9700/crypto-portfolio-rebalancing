@@ -108,3 +108,4 @@ def summary(p):
 def evaluate(universe):
     top, equal, daily = [], [], []
     # Jan 1 lacks prior funding history. Mar 31 lacks its next-day exit.
+    for day in range(FIRST + DAY, STOP - DAY, DAY):
