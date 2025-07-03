@@ -111,3 +111,4 @@ def evaluate(universe):
     for day in range(FIRST + DAY, STOP - DAY, DAY):
         decision = day + HOUR + 300_000
         start = day + 2 * HOUR
+        end = start + DAY
