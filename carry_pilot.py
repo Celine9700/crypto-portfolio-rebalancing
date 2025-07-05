@@ -112,3 +112,4 @@ def evaluate(universe):
         decision = day + HOUR + 300_000
         start = day + 2 * HOUR
         end = start + DAY
+        scores, outcomes = {}, {}
