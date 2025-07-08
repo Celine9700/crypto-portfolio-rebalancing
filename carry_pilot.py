@@ -113,3 +113,4 @@ def evaluate(universe):
         start = day + 2 * HOUR
         end = start + DAY
         scores, outcomes = {}, {}
+        for sym, (spot, perp, events) in universe.items():
