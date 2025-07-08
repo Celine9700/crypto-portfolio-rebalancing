@@ -114,3 +114,4 @@ def evaluate(universe):
         end = start + DAY
         scores, outcomes = {}, {}
         for sym, (spot, perp, events) in universe.items():
+            past = [(t, r) for t, r, mark in events if decision - DAY <= t < decision]
