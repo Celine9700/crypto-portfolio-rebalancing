@@ -117,3 +117,4 @@ def evaluate(universe):
             past = [(t, r) for t, r, mark in events if decision - DAY <= t < decision]
             require(len(past) == 3 and past[-1][0] <= decision - 300_000,
                     f"Unexpected settlement schedule at {decision} for {sym}")
+            scores[sym] = sum(r for t, r in past)
