@@ -119,3 +119,4 @@ def evaluate(universe):
                     f"Unexpected settlement schedule at {decision} for {sym}")
             scores[sym] = sum(r for t, r in past)
         chosen = sorted(scores, key=lambda s: (-scores[s], s))[:2]
+        for sym, (spot, perp, events) in universe.items():
