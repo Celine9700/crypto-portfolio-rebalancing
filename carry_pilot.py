@@ -120,3 +120,4 @@ def evaluate(universe):
             scores[sym] = sum(r for t, r in past)
         chosen = sorted(scores, key=lambda s: (-scores[s], s))[:2]
         for sym, (spot, perp, events) in universe.items():
+            held = [(t, r, m) for t, r, m in events if start < t < end]
