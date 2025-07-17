@@ -122,3 +122,4 @@ def evaluate(universe):
         for sym, (spot, perp, events) in universe.items():
             held = [(t, r, m) for t, r, m in events if start < t < end]
             require(len(held) == 3 and all(min(t-start, end-t) > 15000 for t,r,m in held),
+                    f"Check funding eligibility at {start} for {sym}")
