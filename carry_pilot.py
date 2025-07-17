@@ -121,3 +121,4 @@ def evaluate(universe):
         chosen = sorted(scores, key=lambda s: (-scores[s], s))[:2]
         for sym, (spot, perp, events) in universe.items():
             held = [(t, r, m) for t, r, m in events if start < t < end]
+            require(len(held) == 3 and all(min(t-start, end-t) > 15000 for t,r,m in held),
