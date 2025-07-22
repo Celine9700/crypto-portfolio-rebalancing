@@ -125,3 +125,4 @@ def evaluate(universe):
                     f"Check funding eligibility at {start} for {sym}")
             outcomes[sym] = leg(spot[start], spot[end], perp[start], perp[end], held)
         top.append(average([outcomes[s] for s in chosen]))
+        equal.append(average(list(outcomes.values())))
