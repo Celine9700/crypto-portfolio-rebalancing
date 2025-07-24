@@ -128,3 +128,4 @@ def evaluate(universe):
         equal.append(average(list(outcomes.values())))
         daily.append([datetime.fromtimestamp(day/1000, UTC).date().isoformat(),
                       *chosen, top[-1].net, equal[-1].net])
+    a, b = average(top), average(equal)
