@@ -129,3 +129,4 @@ def evaluate(universe):
         daily.append([datetime.fromtimestamp(day/1000, UTC).date().isoformat(),
                       *chosen, top[-1].net, equal[-1].net])
     a, b = average(top), average(equal)
+    paired = sum(x.net - y.net for x, y in zip(top, equal, strict=True)) / len(top)
