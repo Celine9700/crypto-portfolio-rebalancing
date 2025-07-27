@@ -130,3 +130,4 @@ def evaluate(universe):
                       *chosen, top[-1].net, equal[-1].net])
     a, b = average(top), average(equal)
     paired = sum(x.net - y.net for x, y in zip(top, equal, strict=True)) / len(top)
+    require(abs(a.net - b.net - paired) < D("1e-18"), "Pairing mismatch")
