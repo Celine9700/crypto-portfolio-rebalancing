@@ -131,3 +131,4 @@ def evaluate(universe):
     a, b = average(top), average(equal)
     paired = sum(x.net - y.net for x, y in zip(top, equal, strict=True)) / len(top)
     require(abs(a.net - b.net - paired) < D("1e-18"), "Pairing mismatch")
+    return dict(quarter="2026-Q1", days=len(daily), symbols=sorted(universe),
