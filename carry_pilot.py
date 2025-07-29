@@ -132,3 +132,4 @@ def evaluate(universe):
     paired = sum(x.net - y.net for x, y in zip(top, equal, strict=True)) / len(top)
     require(abs(a.net - b.net - paired) < D("1e-18"), "Pairing mismatch")
     return dict(quarter="2026-Q1", days=len(daily), symbols=sorted(universe),
+                measure="Arithmetic daily means in bp of initial spot notional, no compounding",
