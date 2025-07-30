@@ -133,3 +133,4 @@ def evaluate(universe):
     require(abs(a.net - b.net - paired) < D("1e-18"), "Pairing mismatch")
     return dict(quarter="2026-Q1", days=len(daily), symbols=sorted(universe),
                 measure="Arithmetic daily means in bp of initial spot notional, no compounding",
+                cost_assumption_bp_per_fill=FEE_BP, top_two=summary(a), equal_eight=summary(b),
