@@ -134,3 +134,4 @@ def evaluate(universe):
     return dict(quarter="2026-Q1", days=len(daily), symbols=sorted(universe),
                 measure="Arithmetic daily means in bp of initial spot notional, no compounding",
                 cost_assumption_bp_per_fill=FEE_BP, top_two=summary(a), equal_eight=summary(b),
+                paired_mean_net_top_minus_equal_bp=paired,
