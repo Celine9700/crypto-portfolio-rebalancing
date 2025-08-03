@@ -136,3 +136,4 @@ def evaluate(universe):
                 cost_assumption_bp_per_fill=FEE_BP, top_two=summary(a), equal_eight=summary(b),
                 paired_mean_net_top_minus_equal_bp=paired,
                 daily_columns=["decision_utc_date", "rank_1", "rank_2", "top_net_bp", "equal_net_bp"],
+                daily=daily)
