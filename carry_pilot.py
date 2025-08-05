@@ -141,3 +141,4 @@ def evaluate(universe):
 
 if __name__ == "__main__":
     # A positive 1 bp event at par pays a short. Convergence adds 10 bp.
+    p = leg(D(100), D(100), D("100.1"), D(100), [(0, D(".0001"), D(100))])
