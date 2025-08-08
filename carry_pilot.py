@@ -144,3 +144,4 @@ if __name__ == "__main__":
     p = leg(D(100), D(100), D("100.1"), D(100), [(0, D(".0001"), D(100))])
     require(p.funding == 1 and p.basis == 10 and p.net == D("6.999"), "Cash flow error")
     require(len(CAT["assets"]) == 8, "This pilot expects eight assets")
+    with ThreadPoolExecutor(6) as pool:
