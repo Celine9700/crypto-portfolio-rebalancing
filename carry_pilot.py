@@ -146,3 +146,4 @@ if __name__ == "__main__":
     require(len(CAT["assets"]) == 8, "This pilot expects eight assets")
     with ThreadPoolExecutor(6) as pool:
         u = dict(pool.map(load, sorted(CAT["assets"])))
+    result = evaluate(u)
