@@ -145,3 +145,4 @@ if __name__ == "__main__":
     require(p.funding == 1 and p.basis == 10 and p.net == D("6.999"), "Cash flow error")
     require(len(CAT["assets"]) == 8, "This pilot expects eight assets")
     with ThreadPoolExecutor(6) as pool:
+        u = dict(pool.map(load, sorted(CAT["assets"])))
