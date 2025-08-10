@@ -147,3 +147,4 @@ if __name__ == "__main__":
     with ThreadPoolExecutor(6) as pool:
         u = dict(pool.map(load, sorted(CAT["assets"])))
     result = evaluate(u)
+    # The archive does not include the REST funding marks. Pin their exact values too.
