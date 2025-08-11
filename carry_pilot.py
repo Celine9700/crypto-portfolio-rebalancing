@@ -148,3 +148,4 @@ if __name__ == "__main__":
         u = dict(pool.map(load, sorted(CAT["assets"])))
     result = evaluate(u)
     # The archive does not include the REST funding marks. Pin their exact values too.
+    marks = [(s, t, str(m)) for s, (_, _, events) in u.items() for t, r, m in events]
