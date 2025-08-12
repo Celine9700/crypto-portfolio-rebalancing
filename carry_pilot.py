@@ -149,3 +149,4 @@ if __name__ == "__main__":
     result = evaluate(u)
     # The archive does not include the REST funding marks. Pin their exact values too.
     marks = [(s, t, str(m)) for s, (_, _, events) in u.items() for t, r, m in events]
+    result["funding_marks_sha256"] = sha256(json.dumps(marks).encode()).hexdigest()
