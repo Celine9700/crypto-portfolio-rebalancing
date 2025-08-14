@@ -152,3 +152,4 @@ if __name__ == "__main__":
     result["funding_marks_sha256"] = sha256(json.dumps(marks).encode()).hexdigest()
     report = json.dumps(result, indent=2, default=lambda d: float(round(d, 9)))
     path = HERE / "carry-results.json"
+    if path.is_file():
