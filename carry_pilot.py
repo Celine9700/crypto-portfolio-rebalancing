@@ -153,3 +153,4 @@ if __name__ == "__main__":
     report = json.dumps(result, indent=2, default=lambda d: float(round(d, 9)))
     path = HERE / "carry-results.json"
     if path.is_file():
+        prev = json.loads(path.read_text(encoding="utf-8"))
