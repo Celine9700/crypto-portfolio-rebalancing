@@ -156,3 +156,4 @@ if __name__ == "__main__":
         prev = json.loads(path.read_text(encoding="utf-8"))
         require(prev["funding_marks_sha256"] == result["funding_marks_sha256"],
                 "Settlement marks have changed. Inspect the source revision before rewriting.")
+    path.write_text(report + "\n", encoding="utf-8")
