@@ -157,3 +157,4 @@ if __name__ == "__main__":
         require(prev["funding_marks_sha256"] == result["funding_marks_sha256"],
                 "Settlement marks have changed. Inspect the source revision before rewriting.")
     path.write_text(report + "\n", encoding="utf-8")
+    print(report.split('  "daily_columns"')[0].rstrip(",\n") + "\n}")
