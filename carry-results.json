@@ -7,3 +7,13 @@
     "BTCUSDT",
     "DOGEUSDT",
     "ETHUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "measure": "Arithmetic daily means in bp of initial spot notional, no compounding",
+  "cost_assumption_bp_per_fill": 1.0,
+  "top_two": {
+    "funding_bp": 0.269574055,
+    "basis_bp": 0.23389156,
+    "gross_bp": 0.503465616,
