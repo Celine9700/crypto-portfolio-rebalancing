@@ -17,3 +17,13 @@
     "funding_bp": 0.269574055,
     "basis_bp": 0.23389156,
     "gross_bp": 0.503465616,
+    "cost_bp": 3.98963507,
+    "net_bp": -3.486169454,
+    "turnover_multiple": 3.98963507,
+    "break_even_bp_per_fill": 0.1261934
+  },
+  "equal_eight": {
+    "funding_bp": -0.325336352,
+    "basis_bp": -0.021340707,
+    "gross_bp": -0.346677059,
+    "cost_bp": 3.992550402,
