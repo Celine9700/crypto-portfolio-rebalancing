@@ -27,3 +27,13 @@
     "basis_bp": -0.021340707,
     "gross_bp": -0.346677059,
     "cost_bp": 3.992550402,
+    "net_bp": -4.339227461,
+    "turnover_multiple": 3.992550402,
+    "break_even_bp_per_fill": -0.086830979
+  },
+  "paired_mean_net_top_minus_equal_bp": 0.853058007,
+  "daily_columns": [
+    "decision_utc_date",
+    "rank_1",
+    "rank_2",
+    "top_net_bp",
