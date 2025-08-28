@@ -37,3 +37,16 @@
     "rank_1",
     "rank_2",
     "top_net_bp",
+    "equal_net_bp"
+  ],
+  "daily": [
+    [
+      "2026-01-02",
+      "LTCUSDT",
+      "BTCUSDT",
+      0.331270736,
+      -2.286542796
+    ],
+    [
+      "2026-01-03",
+      "ADAUSDT",
