@@ -1,0 +1,52 @@
+"""Run the carry portfolio as a book of holdings and cash, explain every dollar, then shock it.
+
+  python -B portfolio.py     Python 3.11+, stdlib. Reads the same public data as carry_pilot.py.
+
+Each coin is held in the spot market and sold short in the same quantity on the perpetual.
+All amounts are exact decimals, so the books must balance to zero and not to a tolerance.
+"""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime
+from decimal import Decimal as D, ROUND_DOWN, getcontext
+import json
+from statistics import stdev
+
+import carry_pilot as pilot
+from carry_pilot import DAY, HERE, HOUR, require
+
+getcontext().prec = 60  # enough for every product here to be exact
+
+CAPITAL = D(1_000_000)
+SPOT_SHARE = D("0.75")   # the rest is collateral for the short futures
+FEE = D("0.0001")        # of each fill, the pilot's assumption
+LOT = D("0.000001")
+MAINTENANCE = D("0.05")  # assumed collateral floor, as a share of the short's value
+SOURCES = ("spot", "perp", "funding", "fees")
+
+
+class Account:
+    """Cash and holdings. Knows nothing about why a price moved or which strategy is trading."""
+
+    def __init__(self, capital):
+        self.cash = capital
+        self.coins = {}  # symbol -> coins held in spot, and equally short on the perpetual
+        self.mark = {}   # symbol -> perpetual price at which the short was last settled in cash
+
+    def trade(self, symbol, coins, spot, perp):
+        """Buy spot and sell the perpetual, or the reverse for a negative quantity."""
+        self.settle(symbol, perp)
+        self.cash -= coins * spot + abs(coins) * (spot + perp) * FEE
+        self.coins[symbol] = self.coins.get(symbol, D(0)) + coins
+        self.mark[symbol] = perp
+
+    def settle(self, symbol, perp):
+        """Futures gains and losses are paid in cash."""
+        if self.coins.get(symbol):
+            self.cash += self.coins[symbol] * (self.mark[symbol] - perp)
+            self.mark[symbol] = perp
+
+    def fund(self, symbol, rate, mark):
+        self.cash += self.coins.get(symbol, D(0)) * rate * mark
+
+    def value(self, spot):
+        return self.cash + sum(q * spot[s] for s, q in self.coins.items())
