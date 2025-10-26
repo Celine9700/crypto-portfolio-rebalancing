@@ -3,3 +3,5 @@
 Each morning I compared two ways to pick coins. One picked the two with the highest funding rates over the past day. The other split the money evenly across all eight. In both cases I bought the coins and sold the same quantity in perpetual futures.
 
 **Both lost money after trading costs.** Over 88 days, the two-coin portfolio lost about $3.49 per day for every $10,000 in coins. Holding all eight lost about $4.34. The difference was 0.8531 basis points a day. One basis point (bp) is $1 per $10,000.
+
+## Where the daily gains and losses came from
