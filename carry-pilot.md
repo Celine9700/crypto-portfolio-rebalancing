@@ -8,3 +8,4 @@ Each morning I compared two ways to pick coins. One picked the two with the high
 
 | Component, basis points | Top two | Equal eight |
 |---|---:|---:|
+| Funding received, net of payments | +0.2696 | −0.3253 |
