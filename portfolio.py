@@ -50,3 +50,13 @@ class Account:
 
     def value(self, spot):
         return self.cash + sum(q * spot[s] for s, q in self.coins.items())
+
+
+def choose(universe, decision, count):
+    """The pilot's rule: highest funding over the last three settlements, known five minutes earlier."""
+    scores = {}
+    for symbol, (_, _, events) in universe.items():
+        past = [r for t, r, _ in events if decision - DAY <= t < decision - 300_000]
+        require(len(past) == 3, f"Unexpected settlement schedule at {decision} for {symbol}")
+        scores[symbol] = sum(past)
+    return sorted(scores, key=lambda s: (-scores[s], s))[:count]
