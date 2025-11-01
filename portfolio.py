@@ -60,3 +60,53 @@ def choose(universe, decision, count):
         require(len(past) == 3, f"Unexpected settlement schedule at {decision} for {symbol}")
         scores[symbol] = sum(past)
     return sorted(scores, key=lambda s: (-scores[s], s))[:count]
+
+
+def run(universe, starts, count, netted=True):
+    """Hold `count` coins in equal value, reset daily. Returns (account, daily rows).
+
+    netted=True trades only the change in each holding. netted=False sells everything and
+    buys again each day, as the pilot did.
+    """
+    account, rows = Account(CAPITAL), []
+    for start in starts:
+        end = start + DAY
+        now, later = ({s: (u[0][t], u[1][t]) for s, u in universe.items()} for t in (start, end))
+        opening = account.value({s: p[0] for s, p in now.items()})
+        source = {s: dict.fromkeys(SOURCES, D(0)) for s in universe}
+
+        def trade(symbol, coins, prices):
+            if coins:
+                account.trade(symbol, coins, *prices[symbol])
+                source[symbol]["fees"] -= abs(coins) * sum(prices[symbol]) * FEE
+
+        chosen = choose(universe, start - HOUR + 300_000, count)
+        target = {s: (opening * SPOT_SHARE / count / now[s][0]).quantize(LOT, ROUND_DOWN) for s in chosen}
+        # A coin that dropped out still needs a trade. Its new target is zero.
+        for s in universe:
+            trade(s, target.get(s, D(0)) - account.coins.get(s, D(0)), now)
+        held = {s: q for s, q in account.coins.items() if q}
+        for s, q in held.items():
+            events = [(r, m) for t, r, m in universe[s][2] if start < t < end]
+            require(len(events) == 3, f"Check funding eligibility at {start} for {s}")
+            for rate, mark in events:
+                account.fund(s, rate, mark)
+            account.settle(s, later[s][1])
+            # Recalculate each gain from the prices so we can catch a mistake in the account.
+            source[s]["spot"] += q * (later[s][0] - now[s][0])
+            source[s]["perp"] += q * (now[s][1] - later[s][1])
+            source[s]["funding"] += q * sum(r * m for r, m in events)
+        collateral = opening - sum(q * now[s][0] for s, q in held.items()) - sum(
+            (-x["fees"] for x in source.values()), D(0))
+        # Close both strategies on the last day so both pay the exit fees.
+        if not netted or start == starts[-1]:
+            for s, q in held.items():
+                trade(s, -q, later)
+        closing = account.value({s: p[0] for s, p in later.items()})
+        total = {k: sum(x[k] for x in source.values()) for k in SOURCES}
+        require(closing - opening == sum(total.values()), f"Books do not balance on {start}")
+        rows.append(dict(start=start, opening=opening, closing=closing, **total, by_coin=source, held=held,
+                         spot_value=sum(q * now[s][0] for s, q in held.items()), collateral=collateral))
+    require(not any(account.coins.values()) and account.cash == rows[-1]["closing"], "Holdings left after the last day")
+    require(account.cash == CAPITAL + sum(r[k] for r in rows for k in SOURCES), "Cash does not match the explanation")
+    return account, rows
