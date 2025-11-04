@@ -14,3 +14,5 @@ Each morning I compared two ways to pick coins. One picked the two with the high
 | Hypothetical execution costs | −3.9896 | −3.9926 |
 | **Net** | **−3.4862** | **−4.3392** |
 | Break-even cost per fill | 0.1262 | None at nonnegative costs |
+
+Why did trading cost almost 4 bp if each trade cost only 1 bp? Every day I bought the coins, sold futures, then closed both positions. That's four trades at slightly different prices. The total value traded averaged 3.9896 times the opening value of the coins for the two-coin portfolio and 3.9926 times for the other.
