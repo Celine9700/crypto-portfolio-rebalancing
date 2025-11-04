@@ -13,3 +13,4 @@ Each morning I compared two ways to pick coins. One picked the two with the high
 | Gross | +0.5035 | −0.3467 |
 | Hypothetical execution costs | −3.9896 | −3.9926 |
 | **Net** | **−3.4862** | **−4.3392** |
+| Break-even cost per fill | 0.1262 | None at nonnegative costs |
