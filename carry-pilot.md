@@ -16,3 +16,5 @@ Each morning I compared two ways to pick coins. One picked the two with the high
 | Break-even cost per fill | 0.1262 | None at nonnegative costs |
 
 Why did trading cost almost 4 bp if each trade cost only 1 bp? Every day I bought the coins, sold futures, then closed both positions. That's four trades at slightly different prices. The total value traded averaged 3.9896 times the opening value of the coins for the two-coin portfolio and 3.9926 times for the other.
+
+The two-coin portfolio could afford just 0.1262 bp per trade before its gain disappeared. Holding all eight lost money even before costs. It would have needed a rebate of 0.0868 bp per trade to break even. These daily averages use the opening value of the coins, exclude futures collateral and don't compound.
