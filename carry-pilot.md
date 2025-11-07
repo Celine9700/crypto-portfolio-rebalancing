@@ -20,3 +20,5 @@ Why did trading cost almost 4 bp if each trade cost only 1 bp? Every day I bough
 The two-coin portfolio could afford just 0.1262 bp per trade before its gain disappeared. Holding all eight lost money even before costs. It would have needed a rebate of 0.0868 bp per trade to break even. These daily averages use the opening value of the coins, exclude futures collateral and don't compound.
 
 The [portfolio study](portfolio.md) checks what happens if I keep positions that haven't changed. That one decision reverses the ranking.
+
+## Fixed design
