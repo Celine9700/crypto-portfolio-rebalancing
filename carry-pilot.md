@@ -22,3 +22,5 @@ The two-coin portfolio could afford just 0.1262 bp per trade before its gain dis
 The [portfolio study](portfolio.md) checks what happens if I keep positions that haven't changed. That one decision reverses the ranking.
 
 ## Fixed design
+
+1. Use the [verified Binance sample](data-check.md) of BTC, ETH, SOL, XRP, DOGE, ADA, LTC and BCH with USDT spot and linear perpetual markets. Evaluate 2 January through 30 March 2026 UTC. January 1 lacks a full 24-hour lookback. March 31 lacks its next-day exit.
