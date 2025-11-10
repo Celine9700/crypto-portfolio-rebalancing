@@ -24,3 +24,4 @@ The [portfolio study](portfolio.md) checks what happens if I keep positions that
 ## Fixed design
 
 1. Use the [verified Binance sample](data-check.md) of BTC, ETH, SOL, XRP, DOGE, ADA, LTC and BCH with USDT spot and linear perpetual markets. Evaluate 2 January through 30 March 2026 UTC. January 1 lacks a full 24-hour lookback. March 31 lacks its next-day exit.
+2. At 01:05 UTC sum the three settled decimal funding rates in the preceding 24 hours. Rank from highest to lowest with ascending symbol for ties, even when recent rates are negative. Each included settlement is at least five minutes old. Publication times were unavailable. No future payment or price enters the ranking.
