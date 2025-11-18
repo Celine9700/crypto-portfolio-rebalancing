@@ -1,3 +1,5 @@
 """Run the carry portfolio as a book of holdings and cash, explain every dollar, then shock it.
 
   python -B portfolio.py     Python 3.11+, stdlib. Reads the same public data as carry_pilot.py.
+
+Each coin is held in the spot market and sold short in the same quantity on the perpetual.
