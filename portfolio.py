@@ -13,3 +13,5 @@ from statistics import stdev
 
 import carry_pilot as pilot
 from carry_pilot import DAY, HERE, HOUR, require
+
+getcontext().prec = 60  # enough for every product here to be exact
