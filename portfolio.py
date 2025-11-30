@@ -12,3 +12,4 @@ import json
 from statistics import stdev
 
 import carry_pilot as pilot
+from carry_pilot import DAY, HERE, HOUR, require
