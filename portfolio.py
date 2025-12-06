@@ -18,3 +18,4 @@ getcontext().prec = 60  # enough for every product here to be exact
 
 CAPITAL = D(1_000_000)
 SPOT_SHARE = D("0.75")   # the rest is collateral for the short futures
+FEE = D("0.0001")        # of each fill, the pilot's assumption
