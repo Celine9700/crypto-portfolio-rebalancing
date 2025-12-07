@@ -21,3 +21,4 @@ SPOT_SHARE = D("0.75")   # the rest is collateral for the short futures
 FEE = D("0.0001")        # of each fill, the pilot's assumption
 LOT = D("0.000001")
 MAINTENANCE = D("0.05")  # assumed collateral floor, as a share of the short's value
+SOURCES = ("spot", "perp", "funding", "fees")
