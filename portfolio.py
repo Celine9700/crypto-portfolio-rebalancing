@@ -25,3 +25,4 @@ SOURCES = ("spot", "perp", "funding", "fees")
 
 
 class Account:
+    """Cash and holdings. Knows nothing about why a price moved or which strategy is trading."""
