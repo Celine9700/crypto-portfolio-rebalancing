@@ -1,0 +1,37 @@
+from decimal import Decimal as D
+import random
+
+import pytest
+
+import portfolio as p
+from portfolio import DAY, HOUR
+
+START = 10 * DAY + 2 * HOUR
+
+
+def universe(days=6, coins=4, seed=1):
+    """Invented hourly prices and three funding payments a day."""
+    rng, out = random.Random(seed), {}
+    for c in range(coins):
+        spot, perp, price = {}, {}, D(rng.randint(1, 5000))
+        for t in range(START - 2 * DAY, START + (days + 1) * DAY, HOUR):
+            price = (price * D(rng.randint(960, 1041)) / 1000).quantize(D("0.0001")) + D("0.0001")
+            spot[t], perp[t] = price, (price * D(rng.randint(995, 1005)) / 1000).quantize(D("0.0001")) + D("0.0001")
+        events = [(t + rng.randint(0, 14), D(rng.randint(-50, 80)) / 100_000, perp[t]) for t in spot if t % (8 * HOUR) == 0]
+        out[f"C{c}"] = (spot, perp, events)
+    return out
+
+
+def starts(days):
+    return range(START, START + days * DAY, DAY)
+
+
+def test_one_coin_one_day_by_hand():
+    spot = {START: D(100), START + DAY: D(110)}
+    perp = {START: D(101), START + DAY: D(110)}
+    funding = [(START - 26 * HOUR + 8 * HOUR * k + 1, D("0.001"), D(100)) for k in range(7)]
+    account, [row] = p.run({"X": (spot, perp, funding)}, starts(1), 1)
+    # 7,500 coins: spot +75,000, short -67,500, three payments of 750, fees on 7,500 x (201 + 220) x 1 bp.
+    assert row["held"] == {"X": 7500}
+    assert (row["spot"], row["perp"], row["funding"], row["fees"]) == (75_000, -67_500, 2_250, D("-315.75"))
+    assert account.cash == D("1009434.25")
