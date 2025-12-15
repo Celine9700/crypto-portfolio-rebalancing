@@ -29,3 +29,4 @@ class Account:
 
     def __init__(self, capital):
         self.cash = capital
+        self.coins = {}  # symbol -> coins held in spot, and equally short on the perpetual
