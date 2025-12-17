@@ -31,3 +31,5 @@ class Account:
         self.cash = capital
         self.coins = {}  # symbol -> coins held in spot, and equally short on the perpetual
         self.mark = {}   # symbol -> perpetual price at which the short was last settled in cash
+
+    def trade(self, symbol, coins, spot, perp):
