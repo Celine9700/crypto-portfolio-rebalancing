@@ -33,3 +33,4 @@ class Account:
         self.mark = {}   # symbol -> perpetual price at which the short was last settled in cash
 
     def trade(self, symbol, coins, spot, perp):
+        """Buy spot and sell the perpetual, or the reverse for a negative quantity."""
