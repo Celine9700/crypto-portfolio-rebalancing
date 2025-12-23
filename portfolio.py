@@ -36,3 +36,4 @@ class Account:
         """Buy spot and sell the perpetual, or the reverse for a negative quantity."""
         self.settle(symbol, perp)
         self.cash -= coins * spot + abs(coins) * (spot + perp) * FEE
+        self.coins[symbol] = self.coins.get(symbol, D(0)) + coins
