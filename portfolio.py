@@ -38,3 +38,5 @@ class Account:
         self.cash -= coins * spot + abs(coins) * (spot + perp) * FEE
         self.coins[symbol] = self.coins.get(symbol, D(0)) + coins
         self.mark[symbol] = perp
+
+    def settle(self, symbol, perp):
