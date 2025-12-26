@@ -40,3 +40,4 @@ class Account:
         self.mark[symbol] = perp
 
     def settle(self, symbol, perp):
+        """Futures gains and losses are paid in cash."""
