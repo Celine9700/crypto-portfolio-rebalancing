@@ -41,3 +41,4 @@ class Account:
 
     def settle(self, symbol, perp):
         """Futures gains and losses are paid in cash."""
+        if self.coins.get(symbol):
