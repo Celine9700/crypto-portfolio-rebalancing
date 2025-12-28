@@ -44,3 +44,5 @@ class Account:
         if self.coins.get(symbol):
             self.cash += self.coins[symbol] * (self.mark[symbol] - perp)
             self.mark[symbol] = perp
+
+    def fund(self, symbol, rate, mark):
