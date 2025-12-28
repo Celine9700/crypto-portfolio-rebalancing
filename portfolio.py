@@ -43,3 +43,4 @@ class Account:
         """Futures gains and losses are paid in cash."""
         if self.coins.get(symbol):
             self.cash += self.coins[symbol] * (self.mark[symbol] - perp)
+            self.mark[symbol] = perp
