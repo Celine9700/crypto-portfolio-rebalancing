@@ -47,3 +47,5 @@ class Account:
 
     def fund(self, symbol, rate, mark):
         self.cash += self.coins.get(symbol, D(0)) * rate * mark
+
+    def value(self, spot):
