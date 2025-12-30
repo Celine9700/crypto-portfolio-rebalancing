@@ -46,3 +46,4 @@ class Account:
             self.mark[symbol] = perp
 
     def fund(self, symbol, rate, mark):
+        self.cash += self.coins.get(symbol, D(0)) * rate * mark
