@@ -49,3 +49,4 @@ class Account:
         self.cash += self.coins.get(symbol, D(0)) * rate * mark
 
     def value(self, spot):
+        return self.cash + sum(q * spot[s] for s, q in self.coins.items())
