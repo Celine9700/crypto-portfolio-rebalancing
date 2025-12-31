@@ -50,3 +50,6 @@ class Account:
 
     def value(self, spot):
         return self.cash + sum(q * spot[s] for s, q in self.coins.items())
+
+
+def choose(universe, decision, count):
