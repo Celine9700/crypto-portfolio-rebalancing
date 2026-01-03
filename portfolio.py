@@ -55,3 +55,4 @@ class Account:
 def choose(universe, decision, count):
     """The pilot's rule: highest funding over the last three settlements, known five minutes earlier."""
     scores = {}
+    for symbol, (_, _, events) in universe.items():
