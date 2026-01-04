@@ -56,3 +56,4 @@ def choose(universe, decision, count):
     """The pilot's rule: highest funding over the last three settlements, known five minutes earlier."""
     scores = {}
     for symbol, (_, _, events) in universe.items():
+        past = [r for t, r, _ in events if decision - DAY <= t < decision - 300_000]
