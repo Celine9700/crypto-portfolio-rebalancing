@@ -57,3 +57,4 @@ def choose(universe, decision, count):
     scores = {}
     for symbol, (_, _, events) in universe.items():
         past = [r for t, r, _ in events if decision - DAY <= t < decision - 300_000]
+        require(len(past) == 3, f"Unexpected settlement schedule at {decision} for {symbol}")
