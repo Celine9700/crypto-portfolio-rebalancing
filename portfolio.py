@@ -59,3 +59,4 @@ def choose(universe, decision, count):
         past = [r for t, r, _ in events if decision - DAY <= t < decision - 300_000]
         require(len(past) == 3, f"Unexpected settlement schedule at {decision} for {symbol}")
         scores[symbol] = sum(past)
+    return sorted(scores, key=lambda s: (-scores[s], s))[:count]
