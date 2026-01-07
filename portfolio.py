@@ -60,3 +60,6 @@ def choose(universe, decision, count):
         require(len(past) == 3, f"Unexpected settlement schedule at {decision} for {symbol}")
         scores[symbol] = sum(past)
     return sorted(scores, key=lambda s: (-scores[s], s))[:count]
+
+
+def run(universe, starts, count, netted=True):
