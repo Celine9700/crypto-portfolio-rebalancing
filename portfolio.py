@@ -63,3 +63,4 @@ def choose(universe, decision, count):
 
 
 def run(universe, starts, count, netted=True):
+    """Hold `count` coins in equal value, reset daily. Returns (account, daily rows).
