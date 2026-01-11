@@ -66,3 +66,4 @@ def run(universe, starts, count, netted=True):
     """Hold `count` coins in equal value, reset daily. Returns (account, daily rows).
 
     netted=True trades only the change in each holding. netted=False sells everything and
+    buys again each day, as the pilot did.
