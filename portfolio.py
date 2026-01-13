@@ -69,3 +69,4 @@ def run(universe, starts, count, netted=True):
     buys again each day, as the pilot did.
     """
     account, rows = Account(CAPITAL), []
+    for start in starts:
