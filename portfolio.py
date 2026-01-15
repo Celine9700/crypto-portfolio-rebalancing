@@ -70,3 +70,4 @@ def run(universe, starts, count, netted=True):
     """
     account, rows = Account(CAPITAL), []
     for start in starts:
+        end = start + DAY
