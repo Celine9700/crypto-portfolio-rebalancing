@@ -71,3 +71,4 @@ def run(universe, starts, count, netted=True):
     account, rows = Account(CAPITAL), []
     for start in starts:
         end = start + DAY
+        now, later = ({s: (u[0][t], u[1][t]) for s, u in universe.items()} for t in (start, end))
