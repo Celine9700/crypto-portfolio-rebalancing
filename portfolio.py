@@ -72,3 +72,4 @@ def run(universe, starts, count, netted=True):
     for start in starts:
         end = start + DAY
         now, later = ({s: (u[0][t], u[1][t]) for s, u in universe.items()} for t in (start, end))
+        opening = account.value({s: p[0] for s, p in now.items()})
