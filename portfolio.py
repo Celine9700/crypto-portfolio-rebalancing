@@ -76,3 +76,4 @@ def run(universe, starts, count, netted=True):
         source = {s: dict.fromkeys(SOURCES, D(0)) for s in universe}
 
         def trade(symbol, coins, prices):
+            if coins:
