@@ -77,3 +77,4 @@ def run(universe, starts, count, netted=True):
 
         def trade(symbol, coins, prices):
             if coins:
+                account.trade(symbol, coins, *prices[symbol])
