@@ -79,3 +79,5 @@ def run(universe, starts, count, netted=True):
             if coins:
                 account.trade(symbol, coins, *prices[symbol])
                 source[symbol]["fees"] -= abs(coins) * sum(prices[symbol]) * FEE
+
+        chosen = choose(universe, start - HOUR + 300_000, count)
