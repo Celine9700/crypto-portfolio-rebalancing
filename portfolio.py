@@ -81,3 +81,4 @@ def run(universe, starts, count, netted=True):
                 source[symbol]["fees"] -= abs(coins) * sum(prices[symbol]) * FEE
 
         chosen = choose(universe, start - HOUR + 300_000, count)
+        target = {s: (opening * SPOT_SHARE / count / now[s][0]).quantize(LOT, ROUND_DOWN) for s in chosen}
