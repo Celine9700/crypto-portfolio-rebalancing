@@ -84,3 +84,4 @@ def run(universe, starts, count, netted=True):
         target = {s: (opening * SPOT_SHARE / count / now[s][0]).quantize(LOT, ROUND_DOWN) for s in chosen}
         # A coin that dropped out still needs a trade. Its new target is zero.
         for s in universe:
+            trade(s, target.get(s, D(0)) - account.coins.get(s, D(0)), now)
