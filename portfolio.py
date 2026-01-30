@@ -85,3 +85,4 @@ def run(universe, starts, count, netted=True):
         # A coin that dropped out still needs a trade. Its new target is zero.
         for s in universe:
             trade(s, target.get(s, D(0)) - account.coins.get(s, D(0)), now)
+        held = {s: q for s, q in account.coins.items() if q}
