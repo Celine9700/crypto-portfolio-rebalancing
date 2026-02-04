@@ -87,3 +87,4 @@ def run(universe, starts, count, netted=True):
             trade(s, target.get(s, D(0)) - account.coins.get(s, D(0)), now)
         held = {s: q for s, q in account.coins.items() if q}
         for s, q in held.items():
+            events = [(r, m) for t, r, m in universe[s][2] if start < t < end]
