@@ -88,3 +88,4 @@ def run(universe, starts, count, netted=True):
         held = {s: q for s, q in account.coins.items() if q}
         for s, q in held.items():
             events = [(r, m) for t, r, m in universe[s][2] if start < t < end]
+            require(len(events) == 3, f"Check funding eligibility at {start} for {s}")
