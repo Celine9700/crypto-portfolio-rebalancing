@@ -90,3 +90,4 @@ def run(universe, starts, count, netted=True):
             events = [(r, m) for t, r, m in universe[s][2] if start < t < end]
             require(len(events) == 3, f"Check funding eligibility at {start} for {s}")
             for rate, mark in events:
+                account.fund(s, rate, mark)
