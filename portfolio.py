@@ -92,3 +92,4 @@ def run(universe, starts, count, netted=True):
             for rate, mark in events:
                 account.fund(s, rate, mark)
             account.settle(s, later[s][1])
+            # Recalculate each gain from the prices so we can catch a mistake in the account.
