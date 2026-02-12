@@ -94,3 +94,4 @@ def run(universe, starts, count, netted=True):
             account.settle(s, later[s][1])
             # Recalculate each gain from the prices so we can catch a mistake in the account.
             source[s]["spot"] += q * (later[s][0] - now[s][0])
+            source[s]["perp"] += q * (now[s][1] - later[s][1])
