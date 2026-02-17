@@ -97,3 +97,4 @@ def run(universe, starts, count, netted=True):
             source[s]["perp"] += q * (now[s][1] - later[s][1])
             source[s]["funding"] += q * sum(r * m for r, m in events)
         collateral = opening - sum(q * now[s][0] for s, q in held.items()) - sum(
+            (-x["fees"] for x in source.values()), D(0))
