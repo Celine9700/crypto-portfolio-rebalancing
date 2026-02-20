@@ -101,3 +101,4 @@ def run(universe, starts, count, netted=True):
         # Close both strategies on the last day so both pay the exit fees.
         if not netted or start == starts[-1]:
             for s, q in held.items():
+                trade(s, -q, later)
