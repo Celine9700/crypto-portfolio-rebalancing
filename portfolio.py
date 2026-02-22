@@ -102,3 +102,4 @@ def run(universe, starts, count, netted=True):
         if not netted or start == starts[-1]:
             for s, q in held.items():
                 trade(s, -q, later)
+        closing = account.value({s: p[0] for s, p in later.items()})
