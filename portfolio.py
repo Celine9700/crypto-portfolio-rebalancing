@@ -103,3 +103,4 @@ def run(universe, starts, count, netted=True):
             for s, q in held.items():
                 trade(s, -q, later)
         closing = account.value({s: p[0] for s, p in later.items()})
+        total = {k: sum(x[k] for x in source.values()) for k in SOURCES}
