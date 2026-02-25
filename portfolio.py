@@ -105,3 +105,4 @@ def run(universe, starts, count, netted=True):
         closing = account.value({s: p[0] for s, p in later.items()})
         total = {k: sum(x[k] for x in source.values()) for k in SOURCES}
         require(closing - opening == sum(total.values()), f"Books do not balance on {start}")
+        rows.append(dict(start=start, opening=opening, closing=closing, **total, by_coin=source, held=held,
