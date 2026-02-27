@@ -108,3 +108,4 @@ def run(universe, starts, count, netted=True):
         rows.append(dict(start=start, opening=opening, closing=closing, **total, by_coin=source, held=held,
                          spot_value=sum(q * now[s][0] for s, q in held.items()), collateral=collateral))
     require(not any(account.coins.values()) and account.cash == rows[-1]["closing"], "Holdings left after the last day")
+    require(account.cash == CAPITAL + sum(r[k] for r in rows for k in SOURCES), "Cash does not match the explanation")
