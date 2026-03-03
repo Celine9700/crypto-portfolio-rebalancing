@@ -5,3 +5,5 @@ import pytest
 
 import portfolio as p
 from portfolio import DAY, HOUR
+
+START = 10 * DAY + 2 * HOUR
