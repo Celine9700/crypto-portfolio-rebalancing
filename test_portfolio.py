@@ -7,3 +7,6 @@ import portfolio as p
 from portfolio import DAY, HOUR
 
 START = 10 * DAY + 2 * HOUR
+
+
+def universe(days=6, coins=4, seed=1):
