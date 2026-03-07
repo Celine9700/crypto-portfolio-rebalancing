@@ -11,3 +11,4 @@ START = 10 * DAY + 2 * HOUR
 
 def universe(days=6, coins=4, seed=1):
     """Invented hourly prices and three funding payments a day."""
+    rng, out = random.Random(seed), {}
