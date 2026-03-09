@@ -13,3 +13,4 @@ def universe(days=6, coins=4, seed=1):
     """Invented hourly prices and three funding payments a day."""
     rng, out = random.Random(seed), {}
     for c in range(coins):
+        spot, perp, price = {}, {}, D(rng.randint(1, 5000))
