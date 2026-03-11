@@ -14,3 +14,4 @@ def universe(days=6, coins=4, seed=1):
     rng, out = random.Random(seed), {}
     for c in range(coins):
         spot, perp, price = {}, {}, D(rng.randint(1, 5000))
+        for t in range(START - 2 * DAY, START + (days + 1) * DAY, HOUR):
