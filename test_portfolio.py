@@ -16,3 +16,4 @@ def universe(days=6, coins=4, seed=1):
         spot, perp, price = {}, {}, D(rng.randint(1, 5000))
         for t in range(START - 2 * DAY, START + (days + 1) * DAY, HOUR):
             price = (price * D(rng.randint(960, 1041)) / 1000).quantize(D("0.0001")) + D("0.0001")
+            spot[t], perp[t] = price, (price * D(rng.randint(995, 1005)) / 1000).quantize(D("0.0001")) + D("0.0001")
