@@ -24,3 +24,6 @@ def universe(days=6, coins=4, seed=1):
 
 def starts(days):
     return range(START, START + days * DAY, DAY)
+
+
+def test_one_coin_one_day_by_hand():
