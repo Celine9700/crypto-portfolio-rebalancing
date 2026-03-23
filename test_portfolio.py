@@ -27,3 +27,4 @@ def starts(days):
 
 
 def test_one_coin_one_day_by_hand():
+    spot = {START: D(100), START + DAY: D(110)}
