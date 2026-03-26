@@ -29,3 +29,4 @@ def starts(days):
 def test_one_coin_one_day_by_hand():
     spot = {START: D(100), START + DAY: D(110)}
     perp = {START: D(101), START + DAY: D(110)}
+    funding = [(START - 26 * HOUR + 8 * HOUR * k + 1, D("0.001"), D(100)) for k in range(7)]
