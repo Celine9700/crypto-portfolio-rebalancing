@@ -31,3 +31,4 @@ def test_one_coin_one_day_by_hand():
     perp = {START: D(101), START + DAY: D(110)}
     funding = [(START - 26 * HOUR + 8 * HOUR * k + 1, D("0.001"), D(100)) for k in range(7)]
     account, [row] = p.run({"X": (spot, perp, funding)}, starts(1), 1)
+    # 7,500 coins: spot +75,000, short -67,500, three payments of 750, fees on 7,500 x (201 + 220) x 1 bp.
