@@ -35,3 +35,6 @@ def test_one_coin_one_day_by_hand():
     assert row["held"] == {"X": 7500}
     assert (row["spot"], row["perp"], row["funding"], row["fees"]) == (75_000, -67_500, 2_250, D("-315.75"))
     assert account.cash == D("1009434.25")
+
+
+@pytest.mark.parametrize("netted", [True, False])
