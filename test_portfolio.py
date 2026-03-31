@@ -34,3 +34,4 @@ def test_one_coin_one_day_by_hand():
     # 7,500 coins: spot +75,000, short -67,500, three payments of 750, fees on 7,500 x (201 + 220) x 1 bp.
     assert row["held"] == {"X": 7500}
     assert (row["spot"], row["perp"], row["funding"], row["fees"]) == (75_000, -67_500, 2_250, D("-315.75"))
+    assert account.cash == D("1009434.25")
