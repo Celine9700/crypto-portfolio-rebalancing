@@ -40,3 +40,4 @@ def test_one_coin_one_day_by_hand():
 @pytest.mark.parametrize("netted", [True, False])
 @pytest.mark.parametrize("count", [1, 2, 4])
 def test_books_balance_exactly(count, netted):
+    account, rows = p.run(universe(), starts(6), count, netted)  # run() itself checks every day
