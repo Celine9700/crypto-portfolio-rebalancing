@@ -110,3 +110,15 @@ def run(universe, starts, count, netted=True):
     require(not any(account.coins.values()) and account.cash == rows[-1]["closing"], "Holdings left after the last day")
     require(account.cash == CAPITAL + sum(r[k] for r in rows for k in SOURCES), "Cash does not match the explanation")
     return account, rows
+
+
+def exposure(held, prices, collateral):
+    """Positions at the given (spot, perpetual) prices."""
+    long = {s: q * prices[s][0] for s, q in held.items()}
+    short = {s: q * prices[s][1] for s, q in held.items()}
+    equity = sum(long.values()) + collateral
+    return dict(holdings={s: dict(coins=q, spot_value=long[s], short_value=short[s], net_value=long[s] - short[s],
+                                  share_of_spot=long[s] / sum(long.values())) for s, q in held.items()},
+                equity=equity, collateral=collateral, gross_over_equity=(sum(long.values()) + sum(short.values())) / equity,
+                net_over_equity=(sum(long.values()) - sum(short.values())) / equity,
+                short_over_collateral=sum(short.values()) / collateral)
