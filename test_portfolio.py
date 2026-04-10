@@ -44,3 +44,6 @@ def test_books_balance_exactly(count, netted):
     assert account.cash - p.CAPITAL == sum(r[k] for r in rows for k in p.SOURCES)
     assert len({tuple(r["held"]) for r in rows}) > 1 or count == 4
     assert all(a["closing"] == b["opening"] for a, b in zip(rows, rows[1:]))
+
+
+def test_netting_only_saves_fees_when_holdings_do_not_change():
