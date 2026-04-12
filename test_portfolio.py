@@ -47,3 +47,4 @@ def test_books_balance_exactly(count, netted):
 
 
 def test_netting_only_saves_fees_when_holdings_do_not_change():
+    u = universe(coins=4)
