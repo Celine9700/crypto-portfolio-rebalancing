@@ -49,3 +49,4 @@ def test_books_balance_exactly(count, netted):
 def test_netting_only_saves_fees_when_holdings_do_not_change():
     u = universe(coins=4)
     (_, netted), (_, full) = (p.run(u, starts(6), 4, n) for n in (True, False))
+    assert sum(r["fees"] for r in full) < sum(r["fees"] for r in netted) < 0
