@@ -50,3 +50,6 @@ def test_netting_only_saves_fees_when_holdings_do_not_change():
     u = universe(coins=4)
     (_, netted), (_, full) = (p.run(u, starts(6), 4, n) for n in (True, False))
     assert sum(r["fees"] for r in full) < sum(r["fees"] for r in netted) < 0
+
+
+def test_later_funding_never_changes_the_choice():
