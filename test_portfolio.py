@@ -56,3 +56,4 @@ def test_later_funding_never_changes_the_choice():
     u = universe()
     decision = START - HOUR + 300_000
     before = p.choose(u, decision, 2)
+    changed = {s: (a, b, [(t, r if t < decision - 300_000 else -r * 9, m) for t, r, m in e]) for s, (a, b, e) in u.items()}
