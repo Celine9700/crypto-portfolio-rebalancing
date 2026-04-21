@@ -55,3 +55,4 @@ def test_netting_only_saves_fees_when_holdings_do_not_change():
 def test_later_funding_never_changes_the_choice():
     u = universe()
     decision = START - HOUR + 300_000
+    before = p.choose(u, decision, 2)
