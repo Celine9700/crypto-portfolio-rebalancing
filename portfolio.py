@@ -110,3 +110,6 @@ def run(universe, starts, count, netted=True):
     require(not any(account.coins.values()) and account.cash == rows[-1]["closing"], "Holdings left after the last day")
     require(account.cash == CAPITAL + sum(r[k] for r in rows for k in SOURCES), "Cash does not match the explanation")
     return account, rows
+
+
+def exposure(held, prices, collateral):
