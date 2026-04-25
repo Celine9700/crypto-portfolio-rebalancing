@@ -113,3 +113,4 @@ def run(universe, starts, count, netted=True):
 
 
 def exposure(held, prices, collateral):
+    """Positions at the given (spot, perpetual) prices."""
