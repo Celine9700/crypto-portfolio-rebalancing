@@ -116,3 +116,4 @@ def exposure(held, prices, collateral):
     """Positions at the given (spot, perpetual) prices."""
     long = {s: q * prices[s][0] for s, q in held.items()}
     short = {s: q * prices[s][1] for s, q in held.items()}
+    equity = sum(long.values()) + collateral
