@@ -117,3 +117,4 @@ def exposure(held, prices, collateral):
     long = {s: q * prices[s][0] for s, q in held.items()}
     short = {s: q * prices[s][1] for s, q in held.items()}
     equity = sum(long.values()) + collateral
+    return dict(holdings={s: dict(coins=q, spot_value=long[s], short_value=short[s], net_value=long[s] - short[s],
