@@ -121,3 +121,4 @@ def exposure(held, prices, collateral):
                                   share_of_spot=long[s] / sum(long.values())) for s, q in held.items()},
                 equity=equity, collateral=collateral, gross_over_equity=(sum(long.values()) + sum(short.values())) / equity,
                 net_over_equity=(sum(long.values()) - sum(short.values())) / equity,
+                short_over_collateral=sum(short.values()) / collateral)
