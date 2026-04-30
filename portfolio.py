@@ -122,3 +122,6 @@ def exposure(held, prices, collateral):
                 equity=equity, collateral=collateral, gross_over_equity=(sum(long.values()) + sum(short.values())) / equity,
                 net_over_equity=(sum(long.values()) - sum(short.values())) / equity,
                 short_over_collateral=sum(short.values()) / collateral)
+
+
+def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, funding=0):
