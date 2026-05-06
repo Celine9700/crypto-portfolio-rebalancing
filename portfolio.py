@@ -128,3 +128,4 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
     """Immediate loss and collateral need. Moves are fractions. `perp` follows `spot` unless given.
 
     only: move a single coin. hedge=False: the short was closed just before the move.
+    funding: total rate received by the short over the period, negative when it pays.
