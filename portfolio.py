@@ -126,3 +126,5 @@ def exposure(held, prices, collateral):
 
 def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, funding=0):
     """Immediate loss and collateral need. Moves are fractions. `perp` follows `spot` unless given.
+
+    only: move a single coin. hedge=False: the short was closed just before the move.
