@@ -130,3 +130,4 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
     only: move a single coin. hedge=False: the short was closed just before the move.
     funding: total rate received by the short over the period, negative when it pays.
     """
+    spot, perp, funding = D(str(spot)), D(str(spot if perp is None else perp)), D(str(funding))
