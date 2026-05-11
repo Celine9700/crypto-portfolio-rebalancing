@@ -135,3 +135,4 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
     spot_pnl = sum(q * (moved[s][0] - prices[s][0]) for s, q in held.items())
     futures_pnl = sum(q * (prices[s][1] - moved[s][1] + funding * prices[s][1]) for s, q in held.items()) if hedge else D(0)
     left = collateral + futures_pnl
+    needed = MAINTENANCE * sum(q * moved[s][1] for s, q in held.items()) if hedge else D(0)
