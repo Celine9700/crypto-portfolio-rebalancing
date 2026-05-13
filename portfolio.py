@@ -137,3 +137,4 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
     left = collateral + futures_pnl
     needed = MAINTENANCE * sum(q * moved[s][1] for s, q in held.items()) if hedge else D(0)
     equity = sum(q * prices[s][0] for s, q in held.items()) + collateral
+    return dict(loss_or_gain=spot_pnl + futures_pnl, share_of_equity=(spot_pnl + futures_pnl) / equity,
