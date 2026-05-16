@@ -61,3 +61,6 @@ def test_later_funding_never_changes_the_choice():
 
 
 HELD, PRICES, COLLATERAL = {"A": D(10), "B": D(5)}, {"A": (D(100), D(100)), "B": (D(400), D(400))}, D(1000)
+
+
+def test_a_hedged_move_costs_nothing_but_needs_cash():
