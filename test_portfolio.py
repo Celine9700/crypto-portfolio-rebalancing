@@ -58,3 +58,6 @@ def test_later_funding_never_changes_the_choice():
     before = p.choose(u, decision, 2)
     changed = {s: (a, b, [(t, r if t < decision - 300_000 else -r * 9, m) for t, r, m in e]) for s, (a, b, e) in u.items()}
     assert p.choose(changed, decision, 2) == before
+
+
+HELD, PRICES, COLLATERAL = {"A": D(10), "B": D(5)}, {"A": (D(100), D(100)), "B": (D(400), D(400))}, D(1000)
