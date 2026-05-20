@@ -66,3 +66,4 @@ HELD, PRICES, COLLATERAL = {"A": D(10), "B": D(5)}, {"A": (D(100), D(100)), "B":
 def test_a_hedged_move_costs_nothing_but_needs_cash():
     x = p.shock(HELD, PRICES, COLLATERAL, spot=.3)
     # Spot +900, short -900. Collateral 1000 - 900 = 100 against a floor of 5% of 3,900.
+    assert (x["loss_or_gain"], x["collateral_left"], x["collateral_floor"], x["top_up"]) == (0, 100, 195, 95)
