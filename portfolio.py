@@ -142,3 +142,4 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
 
 
 def scenarios(held, prices, collateral):
+    largest = max(held, key=lambda s: (held[s] * prices[s][1], s))
