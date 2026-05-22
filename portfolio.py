@@ -139,3 +139,6 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
     equity = sum(q * prices[s][0] for s, q in held.items()) + collateral
     return dict(loss_or_gain=spot_pnl + futures_pnl, share_of_equity=(spot_pnl + futures_pnl) / equity,
                 collateral_left=left, collateral_floor=needed, top_up=max(needed - left, D(0)))
+
+
+def scenarios(held, prices, collateral):
