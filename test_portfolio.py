@@ -58,3 +58,12 @@ def test_later_funding_never_changes_the_choice():
     before = p.choose(u, decision, 2)
     changed = {s: (a, b, [(t, r if t < decision - 300_000 else -r * 9, m) for t, r, m in e]) for s, (a, b, e) in u.items()}
     assert p.choose(changed, decision, 2) == before
+
+
+HELD, PRICES, COLLATERAL = {"A": D(10), "B": D(5)}, {"A": (D(100), D(100)), "B": (D(400), D(400))}, D(1000)
+
+
+def test_a_hedged_move_costs_nothing_but_needs_cash():
+    x = p.shock(HELD, PRICES, COLLATERAL, spot=.3)
+    # Spot +900, short -900. Collateral 1000 - 900 = 100 against a floor of 5% of 3,900.
+    assert (x["loss_or_gain"], x["collateral_left"], x["collateral_floor"], x["top_up"]) == (0, 100, 195, 95)

@@ -122,3 +122,20 @@ def exposure(held, prices, collateral):
                 equity=equity, collateral=collateral, gross_over_equity=(sum(long.values()) + sum(short.values())) / equity,
                 net_over_equity=(sum(long.values()) - sum(short.values())) / equity,
                 short_over_collateral=sum(short.values()) / collateral)
+
+
+def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, funding=0):
+    """Immediate loss and collateral need. Moves are fractions. `perp` follows `spot` unless given.
+
+    only: move a single coin. hedge=False: the short was closed just before the move.
+    funding: total rate received by the short over the period, negative when it pays.
+    """
+    spot, perp, funding = D(str(spot)), D(str(spot if perp is None else perp)), D(str(funding))
+    moved = {s: (p[0] * (1 + spot), p[1] * (1 + perp)) if only in (None, s) else p for s, p in prices.items()}
+    spot_pnl = sum(q * (moved[s][0] - prices[s][0]) for s, q in held.items())
+    futures_pnl = sum(q * (prices[s][1] - moved[s][1] + funding * prices[s][1]) for s, q in held.items()) if hedge else D(0)
+    left = collateral + futures_pnl
+    needed = MAINTENANCE * sum(q * moved[s][1] for s, q in held.items()) if hedge else D(0)
+    equity = sum(q * prices[s][0] for s, q in held.items()) + collateral
+    return dict(loss_or_gain=spot_pnl + futures_pnl, share_of_equity=(spot_pnl + futures_pnl) / equity,
+                collateral_left=left, collateral_floor=needed, top_up=max(needed - left, D(0)))
