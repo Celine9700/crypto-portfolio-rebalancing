@@ -145,3 +145,4 @@ def scenarios(held, prices, collateral):
     largest = max(held, key=lambda s: (held[s] * prices[s][1], s))
     cases = {"all prices -30%": dict(spot=-.3), "all prices +10%": dict(spot=.1), "all prices +30%": dict(spot=.3),
              f"{largest} alone +50%": dict(spot=.5, only=largest),
+             "futures 1% above spot": dict(perp=.01), "futures 5% above spot": dict(perp=.05),
