@@ -70,3 +70,4 @@ def test_a_hedged_move_costs_nothing_but_needs_cash():
 
 
 def test_other_shocks_by_hand():
+    get = lambda **k: p.shock(HELD, PRICES, COLLATERAL, **k)
