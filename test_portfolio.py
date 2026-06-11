@@ -74,3 +74,4 @@ def test_other_shocks_by_hand():
     assert get(perp=.05)["loss_or_gain"] == -150
     assert get(spot=-.1, hedge=False)["loss_or_gain"] == -300
     assert get(funding=-.009)["loss_or_gain"] == -27
+    assert get(spot=.5, only="B")["collateral_left"] == 0
