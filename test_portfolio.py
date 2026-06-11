@@ -73,3 +73,4 @@ def test_other_shocks_by_hand():
     get = lambda **k: p.shock(HELD, PRICES, COLLATERAL, **k)
     assert get(perp=.05)["loss_or_gain"] == -150
     assert get(spot=-.1, hedge=False)["loss_or_gain"] == -300
+    assert get(funding=-.009)["loss_or_gain"] == -27
