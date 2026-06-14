@@ -80,3 +80,4 @@ def test_other_shocks_by_hand():
 
 def test_exposure_by_hand():
     x = p.exposure(HELD, PRICES, COLLATERAL)
+    assert (x["equity"], x["gross_over_equity"], x["net_over_equity"], x["short_over_collateral"]) == (4000, D("1.5"), 0, 3)
