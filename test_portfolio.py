@@ -79,3 +79,4 @@ def test_other_shocks_by_hand():
 
 
 def test_exposure_by_hand():
+    x = p.exposure(HELD, PRICES, COLLATERAL)
