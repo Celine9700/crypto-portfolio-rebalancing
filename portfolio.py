@@ -150,3 +150,6 @@ def scenarios(held, prices, collateral):
              "hedge lost, then -10%": dict(spot=-.1, hedge=False),
              "short pays 0.3% three times": dict(funding=-.009)}
     return {name: shock(held, prices, collateral, **c) for name, c in cases.items()}
+
+
+def summary(rows):
