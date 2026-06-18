@@ -155,3 +155,4 @@ def scenarios(held, prices, collateral):
 def summary(rows):
     changes = [r["closing"] - r["opening"] for r in rows]
     peak = fall = D(0)
+    for r in rows:
