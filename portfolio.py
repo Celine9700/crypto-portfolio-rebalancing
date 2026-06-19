@@ -157,3 +157,4 @@ def summary(rows):
     peak = fall = D(0)
     for r in rows:
         peak = max(peak, r["opening"])
+        fall = max(fall, 1 - r["closing"] / peak)
