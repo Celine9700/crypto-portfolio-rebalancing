@@ -159,3 +159,4 @@ def summary(rows):
         peak = max(peak, r["opening"])
         fall = max(fall, 1 - r["closing"] / peak)
     date = lambda r: datetime.fromtimestamp(r["start"] / 1000, UTC).date().isoformat()
+    worst = min(range(len(rows)), key=changes.__getitem__)
