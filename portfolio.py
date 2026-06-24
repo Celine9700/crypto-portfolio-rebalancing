@@ -162,3 +162,4 @@ def summary(rows):
     worst = min(range(len(rows)), key=changes.__getitem__)
     return dict(days=len(rows), closing_equity=rows[-1]["closing"], profit=sum(changes),
                 by_source={k: sum(r[k] for r in rows) for k in SOURCES},
+                by_coin={s: sum(sum(r["by_coin"][s].values()) for r in rows) for s in rows[0]["by_coin"]},
