@@ -161,3 +161,4 @@ def summary(rows):
     date = lambda r: datetime.fromtimestamp(r["start"] / 1000, UTC).date().isoformat()
     worst = min(range(len(rows)), key=changes.__getitem__)
     return dict(days=len(rows), closing_equity=rows[-1]["closing"], profit=sum(changes),
+                by_source={k: sum(r[k] for r in rows) for k in SOURCES},
