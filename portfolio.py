@@ -163,3 +163,4 @@ def summary(rows):
     return dict(days=len(rows), closing_equity=rows[-1]["closing"], profit=sum(changes),
                 by_source={k: sum(r[k] for r in rows) for k in SOURCES},
                 by_coin={s: sum(sum(r["by_coin"][s].values()) for r in rows) for s in rows[0]["by_coin"]},
+                daily_stdev=stdev(changes), worst_day={"date": date(rows[worst]), "profit": changes[worst]},
