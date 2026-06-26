@@ -164,3 +164,4 @@ def summary(rows):
                 by_source={k: sum(r[k] for r in rows) for k in SOURCES},
                 by_coin={s: sum(sum(r["by_coin"][s].values()) for r in rows) for s in rows[0]["by_coin"]},
                 daily_stdev=stdev(changes), worst_day={"date": date(rows[worst]), "profit": changes[worst]},
+                largest_fall_from_peak=fall,
