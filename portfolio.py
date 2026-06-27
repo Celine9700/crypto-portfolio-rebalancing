@@ -165,3 +165,4 @@ def summary(rows):
                 by_coin={s: sum(sum(r["by_coin"][s].values()) for r in rows) for s in rows[0]["by_coin"]},
                 daily_stdev=stdev(changes), worst_day={"date": date(rows[worst]), "profit": changes[worst]},
                 largest_fall_from_peak=fall,
+                # Use the same units as the pilot so we can compare the two runs.
