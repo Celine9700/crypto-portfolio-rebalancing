@@ -166,3 +166,4 @@ def summary(rows):
                 daily_stdev=stdev(changes), worst_day={"date": date(rows[worst]), "profit": changes[worst]},
                 largest_fall_from_peak=fall,
                 # Use the same units as the pilot so we can compare the two runs.
+                mean_daily_bp_of_spot=sum(c / r["spot_value"] for c, r in zip(changes, rows)) / len(rows) * 10_000,
