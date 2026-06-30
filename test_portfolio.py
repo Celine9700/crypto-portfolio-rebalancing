@@ -67,3 +67,18 @@ def test_a_hedged_move_costs_nothing_but_needs_cash():
     x = p.shock(HELD, PRICES, COLLATERAL, spot=.3)
     # Spot +900, short -900. Collateral 1000 - 900 = 100 against a floor of 5% of 3,900.
     assert (x["loss_or_gain"], x["collateral_left"], x["collateral_floor"], x["top_up"]) == (0, 100, 195, 95)
+
+
+def test_other_shocks_by_hand():
+    get = lambda **k: p.shock(HELD, PRICES, COLLATERAL, **k)
+    assert get(perp=.05)["loss_or_gain"] == -150
+    assert get(spot=-.1, hedge=False)["loss_or_gain"] == -300
+    assert get(funding=-.009)["loss_or_gain"] == -27
+    assert get(spot=.5, only="B")["collateral_left"] == 0
+    assert get(spot=-.1, hedge=False)["share_of_equity"] == D("-0.075")
+
+
+def test_exposure_by_hand():
+    x = p.exposure(HELD, PRICES, COLLATERAL)
+    assert (x["equity"], x["gross_over_equity"], x["net_over_equity"], x["short_over_collateral"]) == (4000, D("1.5"), 0, 3)
+    assert x["holdings"]["B"]["share_of_spot"] == D(2000) / 3000

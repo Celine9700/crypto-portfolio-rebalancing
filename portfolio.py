@@ -139,3 +139,14 @@ def shock(held, prices, collateral, spot=0, perp=None, only=None, hedge=True, fu
     equity = sum(q * prices[s][0] for s, q in held.items()) + collateral
     return dict(loss_or_gain=spot_pnl + futures_pnl, share_of_equity=(spot_pnl + futures_pnl) / equity,
                 collateral_left=left, collateral_floor=needed, top_up=max(needed - left, D(0)))
+
+
+def scenarios(held, prices, collateral):
+    largest = max(held, key=lambda s: (held[s] * prices[s][1], s))
+    cases = {"all prices -30%": dict(spot=-.3), "all prices +10%": dict(spot=.1), "all prices +30%": dict(spot=.3),
+             f"{largest} alone +50%": dict(spot=.5, only=largest),
+             "futures 1% above spot": dict(perp=.01), "futures 5% above spot": dict(perp=.05),
+             "prices +30%, futures 5% further": dict(spot=.3, perp=.365),
+             "hedge lost, then -10%": dict(spot=-.1, hedge=False),
+             "short pays 0.3% three times": dict(funding=-.009)}
+    return {name: shock(held, prices, collateral, **c) for name, c in cases.items()}
