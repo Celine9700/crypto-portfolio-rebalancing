@@ -168,3 +168,6 @@ def summary(rows):
                 # Use the same units as the pilot so we can compare the two runs.
                 mean_daily_bp_of_spot=sum(c / r["spot_value"] for c, r in zip(changes, rows)) / len(rows) * 10_000,
                 daily=[[date(r), *(r[k] for k in SOURCES), r["closing"]] for r in rows])
+
+
+def main():
