@@ -171,3 +171,4 @@ def summary(rows):
 
 
 def main():
+    with ThreadPoolExecutor(6) as pool:
