@@ -150,3 +150,21 @@ def scenarios(held, prices, collateral):
              "hedge lost, then -10%": dict(spot=-.1, hedge=False),
              "short pays 0.3% three times": dict(funding=-.009)}
     return {name: shock(held, prices, collateral, **c) for name, c in cases.items()}
+
+
+def summary(rows):
+    changes = [r["closing"] - r["opening"] for r in rows]
+    peak = fall = D(0)
+    for r in rows:
+        peak = max(peak, r["opening"])
+        fall = max(fall, 1 - r["closing"] / peak)
+    date = lambda r: datetime.fromtimestamp(r["start"] / 1000, UTC).date().isoformat()
+    worst = min(range(len(rows)), key=changes.__getitem__)
+    return dict(days=len(rows), closing_equity=rows[-1]["closing"], profit=sum(changes),
+                by_source={k: sum(r[k] for r in rows) for k in SOURCES},
+                by_coin={s: sum(sum(r["by_coin"][s].values()) for r in rows) for s in rows[0]["by_coin"]},
+                daily_stdev=stdev(changes), worst_day={"date": date(rows[worst]), "profit": changes[worst]},
+                largest_fall_from_peak=fall,
+                # Use the same units as the pilot so we can compare the two runs.
+                mean_daily_bp_of_spot=sum(c / r["spot_value"] for c, r in zip(changes, rows)) / len(rows) * 10_000,
+                daily=[[date(r), *(r[k] for k in SOURCES), r["closing"]] for r in rows])
