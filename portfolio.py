@@ -172,3 +172,4 @@ def summary(rows):
 
 def main():
     with ThreadPoolExecutor(6) as pool:
+        universe = dict(pool.map(pilot.load, sorted(pilot.CAT["assets"])))
