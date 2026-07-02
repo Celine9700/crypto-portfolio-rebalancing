@@ -173,3 +173,4 @@ def summary(rows):
 def main():
     with ThreadPoolExecutor(6) as pool:
         universe = dict(pool.map(pilot.load, sorted(pilot.CAT["assets"])))
+    starts = range(pilot.FIRST + DAY + 2 * HOUR, pilot.STOP - DAY, DAY)
