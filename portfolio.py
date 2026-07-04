@@ -175,3 +175,4 @@ def main():
         universe = dict(pool.map(pilot.load, sorted(pilot.CAT["assets"])))
     starts = range(pilot.FIRST + DAY + 2 * HOUR, pilot.STOP - DAY, DAY)
     known = json.loads((HERE / "carry-results.json").read_text(encoding="utf-8"))
+    report = dict(assumptions=dict(capital=CAPITAL, spot_share=SPOT_SHARE, fee_per_fill=FEE, collateral_floor=MAINTENANCE),
