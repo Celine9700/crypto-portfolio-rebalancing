@@ -177,3 +177,4 @@ def main():
     known = json.loads((HERE / "carry-results.json").read_text(encoding="utf-8"))
     report = dict(assumptions=dict(capital=CAPITAL, spot_share=SPOT_SHARE, fee_per_fill=FEE, collateral_floor=MAINTENANCE),
                   daily_columns=["date", *SOURCES, "closing_equity"])
+    for name, count in (("top_two", 2), ("equal_eight", 8)):
