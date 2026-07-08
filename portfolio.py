@@ -178,3 +178,4 @@ def main():
     report = dict(assumptions=dict(capital=CAPITAL, spot_share=SPOT_SHARE, fee_per_fill=FEE, collateral_floor=MAINTENANCE),
                   daily_columns=["date", *SOURCES, "closing_equity"])
     for name, count in (("top_two", 2), ("equal_eight", 8)):
+        _, daily = run(universe, starts, count, netted=False)
