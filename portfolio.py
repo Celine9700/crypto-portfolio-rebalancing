@@ -179,3 +179,4 @@ def main():
                   daily_columns=["date", *SOURCES, "closing_equity"])
     for name, count in (("top_two", 2), ("equal_eight", 8)):
         _, daily = run(universe, starts, count, netted=False)
+        _, rows = run(universe, starts, count)
