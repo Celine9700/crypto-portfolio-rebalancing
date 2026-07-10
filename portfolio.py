@@ -180,3 +180,4 @@ def main():
     for name, count in (("top_two", 2), ("equal_eight", 8)):
         _, daily = run(universe, starts, count, netted=False)
         _, rows = run(universe, starts, count)
+        # Selling and rebuying daily must give the pilot's answer, which was computed another way.
