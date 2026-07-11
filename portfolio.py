@@ -181,3 +181,4 @@ def main():
         _, daily = run(universe, starts, count, netted=False)
         _, rows = run(universe, starts, count)
         # Selling and rebuying daily must give the pilot's answer, which was computed another way.
+        pilot_bp, here_bp = D(str(known[name]["net_bp"])), summary(daily)["mean_daily_bp_of_spot"]
