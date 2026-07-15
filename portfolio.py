@@ -184,3 +184,4 @@ def main():
         pilot_bp, here_bp = D(str(known[name]["net_bp"])), summary(daily)["mean_daily_bp_of_spot"]
         require(abs(pilot_bp - here_bp) < D("0.0001"), f"Does not reproduce the pilot: {here_bp} against {pilot_bp}")
         last = rows[-1]
+        prices = {s: (universe[s][0][last["start"]], universe[s][1][last["start"]]) for s in last["held"]}
