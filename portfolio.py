@@ -185,3 +185,4 @@ def main():
         require(abs(pilot_bp - here_bp) < D("0.0001"), f"Does not reproduce the pilot: {here_bp} against {pilot_bp}")
         last = rows[-1]
         prices = {s: (universe[s][0][last["start"]], universe[s][1][last["start"]]) for s in last["held"]}
+        report[name] = summary(rows) | dict(
