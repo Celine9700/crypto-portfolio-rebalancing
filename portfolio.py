@@ -187,3 +187,4 @@ def main():
         prices = {s: (universe[s][0][last["start"]], universe[s][1][last["start"]]) for s in last["held"]}
         report[name] = summary(rows) | dict(
             pilot_check_bp=here_bp, profit_if_rebought_daily=summary(daily)["profit"],
+            fees_if_rebought_daily=summary(daily)["by_source"]["fees"],
