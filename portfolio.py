@@ -189,3 +189,4 @@ def main():
             pilot_check_bp=here_bp, profit_if_rebought_daily=summary(daily)["profit"],
             fees_if_rebought_daily=summary(daily)["by_source"]["fees"],
             last_holdings=exposure(last["held"], prices, last["collateral"]),
+            shocks=scenarios(last["held"], prices, last["collateral"]))
