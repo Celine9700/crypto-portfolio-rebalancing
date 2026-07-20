@@ -190,3 +190,4 @@ def main():
             fees_if_rebought_daily=summary(daily)["by_source"]["fees"],
             last_holdings=exposure(last["held"], prices, last["collateral"]),
             shocks=scenarios(last["held"], prices, last["collateral"]))
+    text = json.dumps(report, indent=2, default=lambda d: float(round(d, 6)))
