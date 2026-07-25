@@ -192,3 +192,4 @@ def main():
             shocks=scenarios(last["held"], prices, last["collateral"]))
     text = json.dumps(report, indent=2, default=lambda d: float(round(d, 6)))
     (HERE / "portfolio-results.json").write_text(text + "\n", encoding="utf-8")
+    for name in ("top_two", "equal_eight"):
