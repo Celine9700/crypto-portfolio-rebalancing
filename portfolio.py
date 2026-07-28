@@ -195,3 +195,4 @@ def main():
     for name in ("top_two", "equal_eight"):
         r = report[name]
         print(f"\n{name}: profit {r['profit']:,.0f} on {CAPITAL:,}, or {r['profit_if_rebought_daily']:,.0f} if rebought daily")
+        print("  " + "  ".join(f"{k} {v:,.0f}" for k, v in r["by_source"].items()))
