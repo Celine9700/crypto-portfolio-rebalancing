@@ -196,3 +196,4 @@ def main():
         r = report[name]
         print(f"\n{name}: profit {r['profit']:,.0f} on {CAPITAL:,}, or {r['profit_if_rebought_daily']:,.0f} if rebought daily")
         print("  " + "  ".join(f"{k} {v:,.0f}" for k, v in r["by_source"].items()))
+        print(f"  worst day {r['worst_day']['date']} {r['worst_day']['profit']:,.0f}  largest fall {r['largest_fall_from_peak']:.2%}"
