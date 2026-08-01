@@ -199,3 +199,4 @@ def main():
         print(f"  worst day {r['worst_day']['date']} {r['worst_day']['profit']:,.0f}  largest fall {r['largest_fall_from_peak']:.2%}"
               f"  short/collateral {r['last_holdings']['short_over_collateral']:.2f}")
         for case, x in r["shocks"].items():
+            print(f"    {case:34} {x['loss_or_gain']:>12,.0f}  {x['share_of_equity']:>8.2%}  top-up {x['top_up']:>10,.0f}")
