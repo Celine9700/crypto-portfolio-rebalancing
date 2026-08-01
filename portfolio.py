@@ -200,3 +200,6 @@ def main():
               f"  short/collateral {r['last_holdings']['short_over_collateral']:.2f}")
         for case, x in r["shocks"].items():
             print(f"    {case:34} {x['loss_or_gain']:>12,.0f}  {x['share_of_equity']:>8.2%}  top-up {x['top_up']:>10,.0f}")
+
+
+if __name__ == "__main__":
