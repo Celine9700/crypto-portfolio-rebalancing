@@ -1,0 +1,27 @@
+{
+  "assumptions": {
+    "capital": 1000000.0,
+    "spot_share": 0.75,
+    "fee_per_fill": 0.0001,
+    "collateral_floor": 0.05
+  },
+  "daily_columns": [
+    "date",
+    "spot",
+    "perp",
+    "funding",
+    "fees",
+    "closing_equity"
+  ],
+  "top_two": {
+    "days": 88,
+    "closing_equity": 987852.527416,
+    "profit": -12147.472584,
+    "by_source": {
+      "spot": -303699.500879,
+      "perp": 305234.971082,
+      "funding": 1783.02501,
+      "fees": -15465.967798
+    },
+    "by_coin": {
+      "ADAUSDT": -564.214104,
