@@ -168,3 +168,39 @@ def summary(rows):
                 # Use the same units as the pilot so we can compare the two runs.
                 mean_daily_bp_of_spot=sum(c / r["spot_value"] for c, r in zip(changes, rows)) / len(rows) * 10_000,
                 daily=[[date(r), *(r[k] for k in SOURCES), r["closing"]] for r in rows])
+
+
+def main():
+    with ThreadPoolExecutor(6) as pool:
+        universe = dict(pool.map(pilot.load, sorted(pilot.CAT["assets"])))
+    starts = range(pilot.FIRST + DAY + 2 * HOUR, pilot.STOP - DAY, DAY)
+    known = json.loads((HERE / "carry-results.json").read_text(encoding="utf-8"))
+    report = dict(assumptions=dict(capital=CAPITAL, spot_share=SPOT_SHARE, fee_per_fill=FEE, collateral_floor=MAINTENANCE),
+                  daily_columns=["date", *SOURCES, "closing_equity"])
+    for name, count in (("top_two", 2), ("equal_eight", 8)):
+        _, daily = run(universe, starts, count, netted=False)
+        _, rows = run(universe, starts, count)
+        # Selling and rebuying daily must give the pilot's answer, which was computed another way.
+        pilot_bp, here_bp = D(str(known[name]["net_bp"])), summary(daily)["mean_daily_bp_of_spot"]
+        require(abs(pilot_bp - here_bp) < D("0.0001"), f"Does not reproduce the pilot: {here_bp} against {pilot_bp}")
+        last = rows[-1]
+        prices = {s: (universe[s][0][last["start"]], universe[s][1][last["start"]]) for s in last["held"]}
+        report[name] = summary(rows) | dict(
+            pilot_check_bp=here_bp, profit_if_rebought_daily=summary(daily)["profit"],
+            fees_if_rebought_daily=summary(daily)["by_source"]["fees"],
+            last_holdings=exposure(last["held"], prices, last["collateral"]),
+            shocks=scenarios(last["held"], prices, last["collateral"]))
+    text = json.dumps(report, indent=2, default=lambda d: float(round(d, 6)))
+    (HERE / "portfolio-results.json").write_text(text + "\n", encoding="utf-8")
+    for name in ("top_two", "equal_eight"):
+        r = report[name]
+        print(f"\n{name}: profit {r['profit']:,.0f} on {CAPITAL:,}, or {r['profit_if_rebought_daily']:,.0f} if rebought daily")
+        print("  " + "  ".join(f"{k} {v:,.0f}" for k, v in r["by_source"].items()))
+        print(f"  worst day {r['worst_day']['date']} {r['worst_day']['profit']:,.0f}  largest fall {r['largest_fall_from_peak']:.2%}"
+              f"  short/collateral {r['last_holdings']['short_over_collateral']:.2f}")
+        for case, x in r["shocks"].items():
+            print(f"    {case:34} {x['loss_or_gain']:>12,.0f}  {x['share_of_equity']:>8.2%}  top-up {x['top_up']:>10,.0f}")
+
+
+if __name__ == "__main__":
+    main()
