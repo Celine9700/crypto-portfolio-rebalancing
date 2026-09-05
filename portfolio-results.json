@@ -835,3 +835,32 @@
         "collateral_left": 240074.392174,
         "collateral_floor": 37040.719087,
         "top_up": 0.0
+      }
+    }
+  },
+  "equal_eight": {
+    "days": 88,
+    "closing_equity": 997078.612011,
+    "profit": -2921.387989,
+    "by_source": {
+      "spot": -207705.980826,
+      "perp": 207564.985137,
+      "funding": -2144.352953,
+      "fees": -636.039347
+    },
+    "by_coin": {
+      "ADAUSDT": -181.638586,
+      "BCHUSDT": -800.698175,
+      "BTCUSDT": 195.528724,
+      "DOGEUSDT": -219.966668,
+      "ETHUSDT": -108.476801,
+      "LTCUSDT": 307.172608,
+      "SOLUSDT": -1342.002751,
+      "XRPUSDT": -771.30634
+    },
+    "daily_stdev": 152.552867,
+    "worst_day": {
+      "date": "2026-02-06",
+      "profit": -618.122934
+    },
+    "largest_fall_from_peak": 0.004511,
