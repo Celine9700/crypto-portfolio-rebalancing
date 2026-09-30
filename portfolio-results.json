@@ -1561,3 +1561,31 @@
         -163.789018,
         -1.196218,
         997231.139181
+      ],
+      [
+        "2026-03-30",
+        10324.959538,
+        -10360.134835,
+        35.841611,
+        -153.193484,
+        997078.612011
+      ]
+    ],
+    "pilot_check_bp": -4.339227,
+    "profit_if_rebought_daily": -28238.209028,
+    "fees_if_rebought_daily": -26010.41224,
+    "last_holdings": {
+      "holdings": {
+        "ADAUSDT": {
+          "coins": 383000.488726,
+          "spot_value": 93490.419298,
+          "short_value": 93413.8192,
+          "net_value": 76.600098,
+          "share_of_spot": 0.125
+        },
+        "BCHUSDT": {
+          "coins": 204.977898,
+          "spot_value": 93490.419278,
+          "short_value": 93418.677014,
+          "net_value": 71.742264,
+          "share_of_spot": 0.125
