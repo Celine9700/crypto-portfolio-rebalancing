@@ -1589,3 +1589,31 @@
           "short_value": 93418.677014,
           "net_value": 71.742264,
           "share_of_spot": 0.125
+        },
+        "BTCUSDT": {
+          "coins": 1.402628,
+          "spot_value": 93490.402029,
+          "short_value": 93448.968398,
+          "net_value": 41.433631,
+          "share_of_spot": 0.125
+        },
+        "DOGEUSDT": {
+          "coins": 1020972.144787,
+          "spot_value": 93490.419298,
+          "short_value": 93449.580412,
+          "net_value": 40.838886,
+          "share_of_spot": 0.125
+        },
+        "ETHUSDT": {
+          "coins": 46.502466,
+          "spot_value": 93490.417745,
+          "short_value": 93452.750748,
+          "net_value": 37.666997,
+          "share_of_spot": 0.125
+        },
+        "LTCUSDT": {
+          "coins": 1735.482073,
+          "spot_value": 93490.419273,
+          "short_value": 93455.709631,
+          "net_value": 34.709641,
+          "share_of_spot": 0.125
