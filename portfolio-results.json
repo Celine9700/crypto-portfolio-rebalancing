@@ -1617,3 +1617,32 @@
           "short_value": 93455.709631,
           "net_value": 34.709641,
           "share_of_spot": 0.125
+        },
+        "SOLUSDT": {
+          "coins": 1130.203328,
+          "spot_value": 93490.419292,
+          "short_value": 93422.607092,
+          "net_value": 67.8122,
+          "share_of_spot": 0.125
+        },
+        "XRPUSDT": {
+          "coins": 69753.353203,
+          "spot_value": 93490.419298,
+          "short_value": 93427.64128,
+          "net_value": 62.778018,
+          "share_of_spot": 0.125
+        }
+      },
+      "equity": 997229.555515,
+      "collateral": 249306.220005,
+      "gross_over_equity": 1.499568,
+      "net_over_equity": 0.000435,
+      "short_over_collateral": 2.99828
+    },
+    "shocks": {
+      "all prices -30%": {
+        "loss_or_gain": -130.074521,
+        "share_of_equity": -0.00013,
+        "collateral_left": 473553.146138,
+        "collateral_floor": 26162.141382,
+        "top_up": 0.0
