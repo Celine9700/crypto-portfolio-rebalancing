@@ -1646,3 +1646,31 @@
         "collateral_left": 473553.146138,
         "collateral_floor": 26162.141382,
         "top_up": 0.0
+      },
+      "all prices +10%": {
+        "loss_or_gain": 43.358174,
+        "share_of_equity": 4.3e-05,
+        "collateral_left": 174557.244628,
+        "collateral_floor": 41111.936458,
+        "top_up": 0.0
+      },
+      "all prices +30%": {
+        "loss_or_gain": 130.074521,
+        "share_of_equity": 0.00013,
+        "collateral_left": 25059.293873,
+        "collateral_floor": 48586.833995,
+        "top_up": 23527.540123
+      },
+      "LTCUSDT alone +50%": {
+        "loss_or_gain": 17.354821,
+        "share_of_equity": 1.7e-05,
+        "collateral_left": 202578.36519,
+        "collateral_floor": 39710.88043,
+        "top_up": 0.0
+      },
+      "futures 1% above spot": {
+        "loss_or_gain": -7474.897538,
+        "share_of_equity": -0.007496,
+        "collateral_left": 241831.322467,
+        "collateral_floor": 37748.232566,
+        "top_up": 0.0
