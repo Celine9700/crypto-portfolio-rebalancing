@@ -1674,3 +1674,35 @@
         "collateral_left": 241831.322467,
         "collateral_floor": 37748.232566,
         "top_up": 0.0
+      },
+      "futures 5% above spot": {
+        "loss_or_gain": -37374.487689,
+        "share_of_equity": -0.037478,
+        "collateral_left": 211931.732316,
+        "collateral_floor": 39243.212073,
+        "top_up": 0.0
+      },
+      "prices +30%, futures 5% further": {
+        "loss_or_gain": -48456.759475,
+        "share_of_equity": -0.048591,
+        "collateral_left": -23527.540123,
+        "collateral_floor": 51016.175695,
+        "top_up": 74543.715818
+      },
+      "hedge lost, then -10%": {
+        "loss_or_gain": -74792.333551,
+        "share_of_equity": -0.075,
+        "collateral_left": 249306.220005,
+        "collateral_floor": 0.0,
+        "top_up": 0.0
+      },
+      "short pays 0.3% three times": {
+        "loss_or_gain": -6727.407784,
+        "share_of_equity": -0.006746,
+        "collateral_left": 242578.812221,
+        "collateral_floor": 37374.487689,
+        "top_up": 0.0
+      }
+    }
+  }
+}
