@@ -5,3 +5,4 @@ I started each simulated account with $1 million. I used 75% to buy coins and ke
 The [pilot](carry-pilot.md) picked the two coins with the highest recent funding rates. I compared that rule with putting the same dollar amount into each of eight coins from January 2 to March 31, 2026.
 
 | Dollars | Top two by recent funding | All eight, equal value |
+|---|---:|---:|
