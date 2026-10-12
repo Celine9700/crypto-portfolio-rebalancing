@@ -8,3 +8,4 @@ The [pilot](carry-pilot.md) picked the two coins with the highest recent funding
 |---|---:|---:|
 | Spot | −303,700 | −207,706 |
 | Short perpetuals | +305,235 | +207,565 |
+| Funding | +1,783 | −2,144 |
