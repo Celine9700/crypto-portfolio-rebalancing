@@ -10,3 +10,4 @@ The [pilot](carry-pilot.md) picked the two coins with the highest recent funding
 | Short perpetuals | +305,235 | +207,565 |
 | Funding | +1,783 | −2,144 |
 | Trading costs | −15,466 | −636 |
+| **Total** | **−12,147** | **−2,921** |
