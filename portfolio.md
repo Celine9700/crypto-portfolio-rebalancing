@@ -11,3 +11,4 @@ The [pilot](carry-pilot.md) picked the two coins with the highest recent funding
 | Funding | +1,783 | −2,144 |
 | Trading costs | −15,466 | −636 |
 | **Total** | **−12,147** | **−2,921** |
+| Total if sold and rebought every day | −22,751 | −28,238 |
