@@ -12,3 +12,5 @@ The [pilot](carry-pilot.md) picked the two coins with the highest recent funding
 | Trading costs | −15,466 | −636 |
 | **Total** | **−12,147** | **−2,921** |
 | Total if sold and rebought every day | −22,751 | −28,238 |
+
+The two-coin portfolio earned **$3,927 more in funding** but paid **$14,830 more in trading fees**. It switched coins often enough to wipe out the extra income.
