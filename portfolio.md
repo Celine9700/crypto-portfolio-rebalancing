@@ -16,3 +16,5 @@ The [pilot](carry-pilot.md) picked the two coins with the highest recent funding
 The two-coin portfolio earned **$3,927 more in funding** but paid **$14,830 more in trading fees**. It switched coins often enough to wipe out the extra income.
 
 Why did the pilot rank the two-coin portfolio first? It sold everything and bought it back each day, even when the holdings barely changed. Once I traded only the difference, the eight-coin portfolio cost much less to run.
+
+## The books balance exactly
