@@ -18,3 +18,5 @@ The two-coin portfolio earned **$3,927 more in funding** but paid **$14,830 more
 Why did the pilot rank the two-coin portfolio first? It sold everything and bought it back each day, even when the holdings barely changed. Once I traded only the difference, the eight-coin portfolio cost much less to run.
 
 ## The books balance exactly
+
+I check each day's result two ways. First I look at the change in the account's value. Then I add up the gains and losses on the coins and futures, the funding payments and the fees. The simulation stops if the two answers differ by even the last decimal place.
