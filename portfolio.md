@@ -22,3 +22,5 @@ Why did the pilot rank the two-coin portfolio first? It sold everything and boug
 I check each day's result two ways. First I look at the change in the account's value. Then I add up the gains and losses on the coins and futures, the funding payments and the fees. The simulation stops if the two answers differ by even the last decimal place.
 
 Selling and rebuying daily must also reproduce the pilot's −3.4862 and −4.3392 basis points a day, which other code calculated. It does, within 0.0001.
+
+## Holdings and exposure
