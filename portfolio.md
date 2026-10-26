@@ -24,3 +24,5 @@ I check each day's result two ways. First I look at the change in the account's 
 Selling and rebuying daily must also reproduce the pilot's −3.4862 and −4.3392 basis points a day, which other code calculated. It does, within 0.0001.
 
 ## Holdings and exposure
+
+On the last day each portfolio held about $740,000 of coins against an equal short. Net exposure to prices is close to zero. Total positions are about 1.5 times the account, and the short is **3 times its collateral**.
