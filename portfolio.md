@@ -28,3 +28,5 @@ Selling and rebuying daily must also reproduce the pilot's −3.4862 and −4.33
 On the last day each portfolio held about $740,000 of coins against an equal short. Net exposure to prices is close to zero. Total positions are about 1.5 times the account, and the short is **3 times its collateral**.
 
 ## Shocks to the last holdings
+
+| Shock | Top two, % of account | Extra collateral needed |
