@@ -31,3 +31,4 @@ On the last day each portfolio held about $740,000 of coins against an equal sho
 
 | Shock | Top two, % of account | Extra collateral needed |
 |---|---:|---:|
+| All prices −30% | −0.01% | none |
