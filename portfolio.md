@@ -34,3 +34,4 @@ On the last day each portfolio held about $740,000 of coins against an equal sho
 | All prices −30% | −0.01% | none |
 | All prices +30% | +0.01% | **$23,656** |
 | Futures rise 1% above spot | −0.75% | none |
+| Futures rise 5% above spot | −3.75% | none |
