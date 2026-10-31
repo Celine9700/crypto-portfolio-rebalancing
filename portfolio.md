@@ -1,0 +1,28 @@
+# Why did both portfolios lose money?
+
+I started each simulated account with $1 million. I used 75% to buy coins and kept the rest in cash as collateral. For each coin I bought, I sold the same amount in perpetual futures. Every eight hours, one side of each futures contract pays the other. That payment is called funding.
+
+The [pilot](carry-pilot.md) picked the two coins with the highest recent funding rates. I compared that rule with putting the same dollar amount into each of eight coins from January 2 to March 31, 2026.
+
+| Dollars | Top two by recent funding | All eight, equal value |
+|---|---:|---:|
+| Spot | −303,700 | −207,706 |
+| Short perpetuals | +305,235 | +207,565 |
+| Funding | +1,783 | −2,144 |
+| Trading costs | −15,466 | −636 |
+| **Total** | **−12,147** | **−2,921** |
+| Total if sold and rebought every day | −22,751 | −28,238 |
+
+The two-coin portfolio earned **$3,927 more in funding** but paid **$14,830 more in trading fees**. It switched coins often enough to wipe out the extra income.
+
+Why did the pilot rank the two-coin portfolio first? It sold everything and bought it back each day, even when the holdings barely changed. Once I traded only the difference, the eight-coin portfolio cost much less to run.
+
+## The books balance exactly
+
+I check each day's result two ways. First I look at the change in the account's value. Then I add up the gains and losses on the coins and futures, the funding payments and the fees. The simulation stops if the two answers differ by even the last decimal place.
+
+Selling and rebuying daily must also reproduce the pilot's −3.4862 and −4.3392 basis points a day, which other code calculated. It does, within 0.0001.
+
+## Holdings and exposure
+
+On the last day each portfolio held about $740,000 of coins against an equal short. Net exposure to prices is close to zero. Total positions are about 1.5 times the account, and the short is **3 times its collateral**.
