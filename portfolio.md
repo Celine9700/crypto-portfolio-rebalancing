@@ -26,3 +26,34 @@ Selling and rebuying daily must also reproduce the pilot's −3.4862 and −4.33
 ## Holdings and exposure
 
 On the last day each portfolio held about $740,000 of coins against an equal short. Net exposure to prices is close to zero. Total positions are about 1.5 times the account, and the short is **3 times its collateral**.
+
+## Shocks to the last holdings
+
+| Shock | Top two, % of account | Extra collateral needed |
+|---|---:|---:|
+| All prices −30% | −0.01% | none |
+| All prices +30% | +0.01% | **$23,656** |
+| Futures rise 1% above spot | −0.75% | none |
+| Futures rise 5% above spot | −3.75% | none |
+| Prices +30% and futures 5% further | −4.87% | **$74,216** |
+| Hedge lost, then prices −10% | −7.50% | none |
+| Short pays 0.3% funding three times | −0.67% | none |
+
+In the 30% rally, the coins gained about as much as the short lost. The catch was timing. The account needed cash to cover the short, and the gains were still in coins. Under the assumed collateral rule, the two-coin account needed another $23,656. The eight-coin account had a similar shortfall.
+
+## Run it
+
+~~~powershell
+python -B portfolio.py
+python -B -m pytest -q test_portfolio.py
+~~~
+
+It needs Python 3.11 or newer and reads public Binance data. Full output, with daily rows, profit by coin and every holding, is in [portfolio-results.json](portfolio-results.json).
+
+## Limits
+
+- One quarter and eight coins chosen afterwards. This explains a past result and predicts nothing.
+- Prices are hourly opening trades and costs are an assumed 1 basis point per fill.
+- The 5% collateral floor is an assumption. Exchanges use tiers that depend on coin and size.
+- Collateral is reset daily at no cost, and nothing checks it between resets. A fast move could force a sale that this does not show.
+- Shocks are instant and chosen by hand. They have no probabilities attached.
