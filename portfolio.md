@@ -37,3 +37,4 @@ On the last day each portfolio held about $740,000 of coins against an equal sho
 | Futures rise 5% above spot | −3.75% | none |
 | Prices +30% and futures 5% further | −4.87% | **$74,216** |
 | Hedge lost, then prices −10% | −7.50% | none |
+| Short pays 0.3% funding three times | −0.67% | none |
