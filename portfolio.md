@@ -40,3 +40,5 @@ On the last day each portfolio held about $740,000 of coins against an equal sho
 | Short pays 0.3% funding three times | −0.67% | none |
 
 In the 30% rally, the coins gained about as much as the short lost. The catch was timing. The account needed cash to cover the short, and the gains were still in coins. Under the assumed collateral rule, the two-coin account needed another $23,656. The eight-coin account had a similar shortfall.
+
+## Run it
