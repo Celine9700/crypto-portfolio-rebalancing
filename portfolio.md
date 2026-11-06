@@ -44,3 +44,4 @@ In the 30% rally, the coins gained about as much as the short lost. The catch wa
 ## Run it
 
 ~~~powershell
+python -B portfolio.py
