@@ -49,3 +49,5 @@ python -B -m pytest -q test_portfolio.py
 ~~~
 
 It needs Python 3.11 or newer and reads public Binance data. Full output, with daily rows, profit by coin and every holding, is in [portfolio-results.json](portfolio-results.json).
+
+## Limits
