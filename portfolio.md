@@ -54,3 +54,4 @@ It needs Python 3.11 or newer and reads public Binance data. Full output, with d
 
 - One quarter and eight coins chosen afterwards. This explains a past result and predicts nothing.
 - Prices are hourly opening trades and costs are an assumed 1 basis point per fill.
+- The 5% collateral floor is an assumption. Exchanges use tiers that depend on coin and size.
