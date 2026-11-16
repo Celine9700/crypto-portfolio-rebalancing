@@ -56,3 +56,4 @@ It needs Python 3.11 or newer and reads public Binance data. Full output, with d
 - Prices are hourly opening trades and costs are an assumed 1 basis point per fill.
 - The 5% collateral floor is an assumption. Exchanges use tiers that depend on coin and size.
 - Collateral is reset daily at no cost, and nothing checks it between resets. A fast move could force a sale that this does not show.
+- Shocks are instant and chosen by hand. They have no probabilities attached.
