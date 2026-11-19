@@ -3,3 +3,5 @@
 # Why did the simpler crypto portfolio lose less?
 
 The eight-coin account paid **$26,010 in trading fees** in my [first simulation](carry-pilot.md). A small change brought that down to **$636**.
+
+What changed? Say I held 10 coins on Monday and wanted 11 on Tuesday. The first version sold all 10 and bought 11. The next version just bought one. I made the same change on the futures side.
