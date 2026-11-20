@@ -5,3 +5,5 @@
 The eight-coin account paid **$26,010 in trading fees** in my [first simulation](carry-pilot.md). A small change brought that down to **$636**.
 
 What changed? Say I held 10 coins on Monday and wanted 11 on Tuesday. The first version sold all 10 and bought 11. The next version just bought one. I made the same change on the futures side.
+
+I wanted to know if it paid to pick coins based on **funding**. That's a payment between buyers and sellers of perpetual futures. For the coins I studied, it happened every eight hours.
