@@ -9,3 +9,5 @@ What changed? Say I held 10 coins on Monday and wanted 11 on Tuesday. The first 
 I wanted to know if it paid to pick coins based on **funding**. That's a payment between buyers and sellers of perpetual futures. For the coins I studied, it happened every eight hours.
 
 I started two simulated accounts with $1 million each on January 2, 2026. One picked the two coins with the highest funding rates over the previous day. The other split its investment evenly across eight coins. Both kept a quarter of the money in cash. For each coin I bought, I sold the same amount in futures to offset price moves.
+
+When I let each account keep the coins it still wanted, the ranking flipped. Here's how much each account lost by March 31.
