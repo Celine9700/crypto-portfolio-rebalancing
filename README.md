@@ -13,3 +13,4 @@ I started two simulated accounts with $1 million each on January 2, 2026. One pi
 When I let each account keep the coins it still wanted, the ranking flipped. Here's how much each account lost by March 31.
 
 | How I rebalanced | Two coins | Eight coins |
+|---|---:|---:|
