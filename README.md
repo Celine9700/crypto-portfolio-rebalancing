@@ -14,3 +14,4 @@ When I let each account keep the coins it still wanted, the ranking flipped. Her
 
 | How I rebalanced | Two coins | Eight coins |
 |---|---:|---:|
+| Sell everything and start over each day | −$22,751 | −$28,238 |
