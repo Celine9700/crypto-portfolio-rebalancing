@@ -18,3 +18,5 @@ When I let each account keep the coins it still wanted, the ranking flipped. Her
 | Trade only what changed | −$12,147 | −$2,921 |
 
 Picking two coins earned an extra $3,927 in funding, but switching between coins cost an extra $14,830 in fees. The [portfolio report](portfolio.md) breaks down the rest and shows why a rally could leave the account short of cash even with the hedge in place.
+
+I check each day's result twice. The change in the account balance has to match the gains and losses on the coins and futures, plus funding, minus fees. If the numbers disagree, the simulation stops.
