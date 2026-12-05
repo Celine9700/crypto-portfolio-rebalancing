@@ -24,3 +24,4 @@ I check each day's result twice. The change in the account balance has to match 
 This covers one quarter and assumes a fee of $1 per $10,000 traded. I placed no live orders.
 
 | File | What's inside |
+|---|---|
