@@ -26,3 +26,4 @@ This covers one quarter and assumes a fee of $1 per $10,000 traded. I placed no 
 | File | What's inside |
 |---|---|
 | [portfolio.md](portfolio.md) | Results, shocks to the holdings and limits |
+| [carry-pilot.md](carry-pilot.md) | The first version, which sold and rebought every day |
