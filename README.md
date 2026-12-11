@@ -28,3 +28,4 @@ This covers one quarter and assumes a fee of $1 per $10,000 traded. I placed no 
 | [portfolio.md](portfolio.md) | Results, shocks to the holdings and limits |
 | [carry-pilot.md](carry-pilot.md) | The first version, which sold and rebought every day |
 | [data-check.md](data-check.md) | Checks on the Binance data |
+| [portfolio.py](portfolio.py) | Holdings, cash and fees, using only Python's standard library |
