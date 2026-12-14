@@ -33,3 +33,5 @@ This covers one quarter and assumes a fee of $1 per $10,000 traded. I placed no 
 ## Run it
 
 You need Python 3.11 or newer. The tests are offline. The full run reads public Binance data and needs no account.
+
+~~~powershell
