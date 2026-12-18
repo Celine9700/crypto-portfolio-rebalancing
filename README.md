@@ -37,3 +37,4 @@ You need Python 3.11 or newer. The tests are offline. The full run reads public 
 ~~~powershell
 python -m pip install pytest
 python -B -m pytest -q
+python -B portfolio.py
