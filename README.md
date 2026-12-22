@@ -41,3 +41,5 @@ python -B portfolio.py
 ~~~
 
 ## Related projects
+
+- [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
