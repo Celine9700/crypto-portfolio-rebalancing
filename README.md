@@ -39,3 +39,5 @@ python -m pip install pytest
 python -B -m pytest -q
 python -B portfolio.py
 ~~~
+
+## Related projects
