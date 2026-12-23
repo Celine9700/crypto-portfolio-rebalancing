@@ -43,3 +43,4 @@ python -B portfolio.py
 ## Related projects
 
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
+- [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
