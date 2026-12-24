@@ -1,8 +1,8 @@
-# Where did the money go, and what could go wrong?
+# Why did both portfolios lose money?
 
-This turns the [carry pilot](carry-pilot.md) into a portfolio with cash, holdings and collateral. Each coin is held in the spot market and sold short in the same quantity on the perpetual, which pays or charges funding every eight hours. The account starts with $1,000,000: 75% buys spot and the rest is collateral for the shorts.
+I started each simulated account with $1 million. I used 75% to buy coins and kept the rest in cash as collateral. For each coin I bought, I sold the same amount in perpetual futures. Every eight hours, one side of each futures contract pays the other. That payment is called funding.
 
-**Both portfolios lost money.** From 2 January to 31 March 2026:
+The [pilot](carry-pilot.md) picked the two coins with the highest recent funding rates. I compared that rule with putting the same dollar amount into each of eight coins from January 2 to March 31, 2026.
 
 | Dollars | Top two by recent funding | All eight, equal value |
 |---|---:|---:|
@@ -13,11 +13,13 @@ This turns the [carry pilot](carry-pilot.md) into a portfolio with cash, holding
 | **Total** | **−12,147** | **−2,921** |
 | Total if sold and rebought every day | −22,751 | −28,238 |
 
-Choosing coins by funding earned $3,927 more funding than holding all eight, and cost $14,830 more to trade. The pilot ranked the two the other way round, because it sold and rebought everything daily and so charged both nearly the same costs. Trading only the change in each holding reverses the ranking.
+The two-coin portfolio earned **$3,927 more in funding** but paid **$14,830 more in trading fees**. It switched coins often enough to wipe out the extra income.
+
+Why did the pilot rank the two-coin portfolio first? It sold everything and bought it back each day, even when the holdings barely changed. Once I traded only the difference, the eight-coin portfolio cost much less to run.
 
 ## The books balance exactly
 
-The account records cash and coins. A separate explanation computes each source of profit from prices alone. Every day the two must be **equal to the last decimal**, with no tolerance, and at the end cash must equal the starting money plus every explained dollar. The run stops if they differ.
+I check each day's result two ways. First I look at the change in the account's value. Then I add up the gains and losses on the coins and futures, the funding payments and the fees. The simulation stops if the two answers differ by even the last decimal place.
 
 Selling and rebuying daily must also reproduce the pilot's −3.4862 and −4.3392 basis points a day, which other code calculated. It does, within 0.0001.
 
@@ -37,7 +39,7 @@ On the last day each portfolio held about $740,000 of coins against an equal sho
 | Hedge lost, then prices −10% | −7.50% | none |
 | Short pays 0.3% funding three times | −0.67% | none |
 
-**A rally is the danger, even though it costs nothing on paper.** Spot gains match futures losses, but the losses are due in cash now while the gains sit in coins. Without more cash, the exchange could close the short and leave the portfolio unhedged. The equal portfolio gives nearly the same figures.
+In the 30% rally, the coins gained about as much as the short lost. The catch was timing. The account needed cash to cover the short, and the gains were still in coins. Under the assumed collateral rule, the two-coin account needed another $23,656. The eight-coin account had a similar shortfall.
 
 ## Run it
 

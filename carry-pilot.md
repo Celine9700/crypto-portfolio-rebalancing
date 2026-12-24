@@ -1,8 +1,10 @@
-# Does recent funding identify cheaper crypto carry?
+# Does it help to pick the two coins with the highest funding rates?
 
-**In this sample, choosing the two highest recent funding rates improved the daily result by 0.8531 basis points versus holding all eight assets equally. Both portfolios lost money after the assumed costs.** The selected portfolio's gross mean could cover only 0.1262 bp per fill. This is a historical accounting exercise with 88 paired days and no significance or profitability claim.
+Each morning I compared two ways to pick coins. One picked the two with the highest funding rates over the past day. The other split the money evenly across all eight. In both cases I bought the coins and sold the same quantity in perpetual futures.
 
-## Daily average per unit of initial spot notional
+**Both lost money after trading costs.** Over 88 days, the two-coin portfolio lost about $3.49 per day for every $10,000 in coins. Holding all eight lost about $4.34. The difference was 0.8531 basis points a day. One basis point (bp) is $1 per $10,000.
+
+## Where the daily gains and losses came from
 
 | Component, basis points | Top two | Equal eight |
 |---|---:|---:|
@@ -13,7 +15,11 @@
 | **Net** | **−3.4862** | **−4.3392** |
 | Break-even cost per fill | 0.1262 | None at nonnegative costs |
 
-The cost assumption is 1 bp of each fill's actual notional on both entry and exit for each leg. Total traded notional averaged 3.9896 and 3.9926 times initial spot value, respectively, because exit prices and perpetual prices differ from spot entry. Break-even equals average gross bp divided by average turnover. The equal portfolio has negative gross performance, so its algebraic break-even of −0.0868 bp would require a rebate. Returns are uncompounded and the denominator excludes posted futures margin.
+Why did trading cost almost 4 bp if each trade cost only 1 bp? Every day I bought the coins, sold futures, then closed both positions. That's four trades at slightly different prices. The total value traded averaged 3.9896 times the opening value of the coins for the two-coin portfolio and 3.9926 times for the other.
+
+The two-coin portfolio could afford just 0.1262 bp per trade before its gain disappeared. Holding all eight lost money even before costs. It would have needed a rebate of 0.0868 bp per trade to break even. These daily averages use the opening value of the coins, exclude futures collateral and don't compound.
+
+The [portfolio study](portfolio.md) checks what happens if I keep positions that haven't changed. That one decision reverses the ranking.
 
 ## Fixed design
 

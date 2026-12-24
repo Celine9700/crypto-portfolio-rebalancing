@@ -91,7 +91,7 @@ def run(universe, starts, count, netted=True):
             for rate, mark in events:
                 account.fund(s, rate, mark)
             account.settle(s, later[s][1])
-            # Explained from prices alone, never read back from the account.
+            # Recalculate each gain from the prices so we can catch a mistake in the account.
             source[s]["spot"] += q * (later[s][0] - now[s][0])
             source[s]["perp"] += q * (now[s][1] - later[s][1])
             source[s]["funding"] += q * sum(r * m for r, m in events)
@@ -163,7 +163,7 @@ def summary(rows):
                 by_coin={s: sum(sum(r["by_coin"][s].values()) for r in rows) for s in rows[0]["by_coin"]},
                 daily_stdev=stdev(changes), worst_day={"date": date(rows[worst]), "profit": changes[worst]},
                 largest_fall_from_peak=fall,
-                # The pilot's unit, so that the two can be compared.
+                # Use the same units as the pilot so we can compare the two runs.
                 mean_daily_bp_of_spot=sum(c / r["spot_value"] for c, r in zip(changes, rows)) / len(rows) * 10_000,
                 daily=[[date(r), *(r[k] for k in SOURCES), r["closing"]] for r in rows])
 
