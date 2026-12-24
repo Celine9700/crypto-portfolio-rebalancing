@@ -44,3 +44,4 @@ python -B portfolio.py
 
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
 - [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
+- [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
