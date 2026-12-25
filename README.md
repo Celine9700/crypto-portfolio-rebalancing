@@ -47,3 +47,5 @@ python -B portfolio.py
 - [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
 
 I first built these projects in one repository, then split them. The commits on the main branch keep their original dates.
+
+Celine Sana
