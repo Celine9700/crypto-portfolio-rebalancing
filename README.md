@@ -44,6 +44,6 @@ python -B portfolio.py
 - [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
 - [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
 
-I first built these projects in one repository, then split them. The commits here keep their original dates.
+I first built these projects in one repository, then split them. The [original commits](https://github.com/Celine9700/crypto-portfolio-rebalancing/commits/2ab7bf04db25ef76a9944a0ac61a877287582998/) keep their dates. The 652 practice commits replay the same files on simulated dates. Each commit message includes the original work dates.
 
 Celine Sana
