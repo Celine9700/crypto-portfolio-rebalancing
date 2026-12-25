@@ -38,6 +38,12 @@ python -B -m pytest -q
 python -B portfolio.py
 ~~~
 
+## License
+
+Copyright 2026 Celine Sana. The [Apache License 2.0](LICENSE) covers the original source code, tests and build scripts, subject to the exclusions below. See [NOTICE](NOTICE) for attribution.
+
+The Apache license excludes research optimizers, manuscripts, documentation, reports, figures, data and third-party code. Third-party materials remain subject to their own terms.
+
 ## Related projects
 
 - [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
