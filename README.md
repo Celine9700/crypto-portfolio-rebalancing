@@ -34,8 +34,12 @@ python -B -m pytest -q
 python -B portfolio.py
 ~~~
 
-## Where this came from
+## Related projects
 
-I split this project out of [a larger repository](https://github.com/Celine9700/quant). The commits kept here are the ones that touched these files, with their original dates.
+- [When is it worth waiting to trade bitcoin?](https://github.com/Celine9700/bitcoin-execution)
+- [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
+- [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
+
+I first built these in one repository, then split them. The commits here keep their original dates, so a few messages mention work that now lives in another project.
 
 Celine Sana
