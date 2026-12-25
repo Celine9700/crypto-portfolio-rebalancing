@@ -1,10 +1,12 @@
 # Why did the simpler crypto portfolio lose less?
 
-In my [first simulation](carry-pilot.md), I sold everything each morning and bought it back. Even when I wanted to hold exactly the same coins, I paid to get out of a position and then paid again to get right back in.
+The eight-coin account paid **$26,010 in trading fees** in my [first simulation](carry-pilot.md). A small change brought that down to **$636**.
 
-I was testing whether it paid to pick coins based on funding, the payment that changes hands every eight hours between buyers and sellers of perpetual futures.
+What changed? Say I held 10 coins on Monday and wanted 11 on Tuesday. The first version sold all 10 and bought 11. The next version just bought one. I made the same change on the futures side.
 
-I started two simulated accounts with $1 million each on January 2, 2026. One picked the two coins with the highest funding rates over the previous day. The other split its investment evenly across eight coins. Both bought the coins and sold the same quantities in perpetual futures to offset price moves.
+I wanted to know if it paid to pick coins based on **funding**. That's a payment between buyers and sellers of perpetual futures. For the coins I studied, it happened every eight hours.
+
+I started two simulated accounts with $1 million each on January 2, 2026. One picked the two coins with the highest funding rates over the previous day. The other split its investment evenly across eight coins. Both kept a quarter of the money in cash. For each coin I bought, I sold the same amount in futures to offset price moves.
 
 When I let each account keep the coins it still wanted, the ranking flipped. Here's how much each account lost by March 31.
 
@@ -15,7 +17,9 @@ When I let each account keep the coins it still wanted, the ranking flipped. Her
 
 Picking two coins earned an extra $3,927 in funding, but switching between coins cost an extra $14,830 in fees. The [portfolio report](portfolio.md) breaks down the rest and shows why a rally could leave the account short of cash even with the hedge in place.
 
-**Every dollar is explained.** I check each day's result two ways, and the simulation stops if they differ by even the last decimal place. Everything here is simulated. I placed no live orders.
+I check each day's result twice. The change in the account balance has to match the gains and losses on the coins and futures, plus funding, minus fees. If the numbers disagree, the simulation stops.
+
+This covers one quarter and assumes a fee of $1 per $10,000 traded. I placed no live orders.
 
 | File | What's inside |
 |---|---|
@@ -40,6 +44,6 @@ python -B portfolio.py
 - [Can liquidity providers on Uniswap make money?](https://github.com/Celine9700/uniswap-liquidity-risk)
 - [Option prices and a bitcoin volatility surface](https://github.com/Celine9700/bitcoin-volatility-surface)
 
-I first built these in one repository, then split them. The commits here keep their original dates, so a few messages mention work that now lives in another project.
+I first built these projects in one repository, then split them. The commits here keep their original dates.
 
 Celine Sana
