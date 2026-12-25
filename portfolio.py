@@ -82,6 +82,7 @@ def run(universe, starts, count, netted=True):
 
         chosen = choose(universe, start - HOUR + 300_000, count)
         target = {s: (opening * SPOT_SHARE / count / now[s][0]).quantize(LOT, ROUND_DOWN) for s in chosen}
+        # A coin that dropped out still needs a trade. Its new target is zero.
         for s in universe:
             trade(s, target.get(s, D(0)) - account.coins.get(s, D(0)), now)
         held = {s: q for s, q in account.coins.items() if q}
@@ -97,6 +98,7 @@ def run(universe, starts, count, netted=True):
             source[s]["funding"] += q * sum(r * m for r, m in events)
         collateral = opening - sum(q * now[s][0] for s, q in held.items()) - sum(
             (-x["fees"] for x in source.values()), D(0))
+        # Close both strategies on the last day so both pay the exit fees.
         if not netted or start == starts[-1]:
             for s, q in held.items():
                 trade(s, -q, later)
